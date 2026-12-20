@@ -615,7 +615,7 @@
       line-height: 1.45;
     }
 
-    /* Centralização blindada (sem translateX para nunca conflitar com .hero-reveal-item) */
+    /* Centralização blindada */
     .hero-bottom-bar {
       position: absolute;
       bottom: 18px;
@@ -998,7 +998,7 @@
       color: #FFFFFF;
     }
 
-    /* Botão '+' com Pulse + Texto Circular Giratório (pointer-events seguros) */
+    /* Botão '+' com Pulse + Texto Circular Giratório */
     .acc-plus-wrap {
       position: relative;
       width: 90px;
@@ -1363,7 +1363,6 @@
       background: #CBD5E1;
     }
 
-    /* Botão Play/Pause sempre acessível e com z-index alto */
     .video-toggle-btn {
       position: absolute;
       bottom: 12px;
@@ -1442,7 +1441,7 @@
     }
 
     /* =========================================
-       SEÇÃO 4 — SOBRE A ARTISTA
+       SEÇÃO 4 — SOBRE A ARTISTA (FOTO LIMPA)
     ========================================= */
     .about-grid {
       display: grid;
@@ -1474,33 +1473,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-
-    .about-floating-chip {
-      position: absolute;
-      bottom: -18px;
-      right: -12px;
-      z-index: 3;
-      padding: 16px 22px;
-      border-radius: 20px;
-      background: var(--ink);
-      color: #FFFFFF;
-      box-shadow: 0 20px 44px rgba(37, 52, 58, 0.25);
-    }
-
-    .about-floating-chip strong {
-      display: block;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.55rem;
-      line-height: 1.05;
-      color: var(--bg);
-    }
-
-    .about-floating-chip span {
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      opacity: 0.88;
     }
 
     .artist-blockquote {
@@ -1641,7 +1613,7 @@
     }
 
     /* =========================================
-       SEÇÃO 6 — RECONHECIMENTO (MARQUEE)
+       SEÇÃO 6 — RECONHECIMENTO (MARQUEE + AMPLIAÇÃO)
     ========================================= */
     .love-section {
       background: var(--surface);
@@ -1652,11 +1624,13 @@
       display: flex;
       width: max-content;
       gap: 20px;
+      padding: 10px 0 16px;
       animation: marqueeRun 38s linear infinite;
     }
 
-    .love-marquee:hover {
-      animation-play-state: paused;
+    .love-marquee:hover,
+    .love-marquee.is-paused {
+      animation-play-state: paused !important;
     }
 
     .love-card {
@@ -1664,9 +1638,18 @@
       padding: 26px;
       border-radius: 24px;
       background: #FFFFFF;
-      border: 1px solid rgba(98, 182, 203, 0.18);
+      border: 1px solid rgba(98, 182, 203, 0.22);
       box-shadow: var(--shadow-soft);
       flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-expo), box-shadow 0.3s ease, border-color 0.3s ease;
+      position: relative;
+    }
+
+    .love-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--teal);
+      box-shadow: var(--shadow-float);
     }
 
     .love-stars {
@@ -1685,10 +1668,117 @@
       margin-bottom: 16px;
     }
 
+    .love-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .love-meta {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .love-read-hint {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      white-space: nowrap;
+      opacity: 0.85;
+    }
+
+    /* Modal de Leitura Ampliada do Reconhecimento */
+    .love-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 32, 38, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 2100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .love-modal-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .love-modal-card {
+      position: relative;
+      width: min(620px, 100%);
+      padding: clamp(32px, 5vw, 48px);
+      border-radius: 30px;
+      background: #FFFFFF;
+      border: 1px solid rgba(98, 182, 203, 0.25);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.32);
+      transform: translateY(22px) scale(0.94);
+      transition: transform 0.4s var(--ease-expo);
+      text-align: center;
+    }
+
+    .love-modal-overlay.is-open .love-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .love-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(98, 182, 203, 0.25);
+      transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .love-modal-close:hover {
+      transform: rotate(90deg);
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .love-modal-stars {
+      color: var(--teal);
+      letter-spacing: 5px;
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+    }
+
+    .love-modal-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.42;
+      margin-bottom: 22px;
+    }
+
+    .love-modal-meta {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid rgba(98, 182, 203, 0.25);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--teal-deep);
       text-transform: uppercase;
       letter-spacing: 0.1em;
     }
@@ -2713,7 +2803,7 @@
   </section>
 
   <!-- =========================================
-       SEÇÃO 4 — SOBRE A ARTISTA
+       SEÇÃO 4 — SOBRE A ARTISTA (FOTO LIMPA)
   ========================================= -->
   <section class="content-section" id="sobre">
     <div class="container">
@@ -2721,10 +2811,6 @@
         <div class="about-photo-frame gs-reveal">
           <div class="about-photo-media">
             <img class="js-asset-img" src="assets/sobre1.webp" data-label="Taciana Ottoni no Ateliê" alt="Taciana Ottoni no ateliê" loading="lazy" />
-          </div>
-          <div class="about-floating-chip">
-            <strong>Mucuri • Teófilo Otoni</strong>
-            <span>Minas Gerais • Brasil</span>
           </div>
         </div>
 
@@ -2809,7 +2895,7 @@
   </section>
 
   <!-- =========================================
-       SEÇÃO 6 — RECONHECIMENTO
+       SEÇÃO 6 — RECONHECIMENTO (CLICÁVEL PARA LER)
   ========================================= -->
   <section class="content-section love-section">
     <div class="container">
@@ -2819,52 +2905,99 @@
           <h2 class="section-title">O carinho de quem acompanha <em>cada criação</em></h2>
         </div>
         <p class="section-subtitle">
-          Centenas de admiradores acompanham de perto cada nova pincelada e bordado no perfil <strong>@tacianaottoni</strong>.
+          Clique em qualquer mensagem abaixo para ampliar e ler com calma os elogios no perfil <strong>@tacianaottoni</strong>.
         </p>
       </div>
     </div>
 
-    <div class="love-marquee" aria-label="Elogios ao trabalho artesanal">
-      <div class="love-card">
+    <div class="love-marquee" id="loveMarquee" aria-label="Elogios ao trabalho artesanal">
+      <div class="love-card" role="button" tabindex="0"
+           data-quote="“Encantada por mais esse seu trabalho. Reflete você: meigo, lindo e acabamento impecável.”"
+           data-meta="Comentário sobre Taças em Tinta Lustre • @tacianaottoni">
         <div class="love-stars">★★★★★</div>
         <p>“Encantada por mais esse seu trabalho. Reflete você: meigo, lindo e acabamento impecável.”</p>
-        <div class="love-meta">Comentário sobre Taças em Tinta Lustre • @tacianaottoni</div>
+        <div class="love-card-bottom">
+          <div class="love-meta">Taças em Tinta Lustre • @tacianaottoni</div>
+          <span class="love-read-hint">Ler +</span>
+        </div>
       </div>
-      <div class="love-card">
+
+      <div class="love-card" role="button" tabindex="0"
+           data-quote="“Que doçura! Só espero ver muitos outros, apaixonado com minha artista!”"
+           data-meta="Comentário sobre Menina Flor Aquarelada • @tacianaottoni">
         <div class="love-stars">★★★★★</div>
         <p>“Que doçura! Só espero ver muitos outros, apaixonado com minha artista!”</p>
-        <div class="love-meta">Comentário sobre Menina Flor Aquarelada</div>
+        <div class="love-card-bottom">
+          <div class="love-meta">Menina Flor Aquarelada</div>
+          <span class="love-read-hint">Ler +</span>
+        </div>
       </div>
-      <div class="love-card">
+
+      <div class="love-card" role="button" tabindex="0"
+           data-quote="“Cada detalhe dessa Nossa Senhora transmite uma paz indescritível. Dá para sentir o carinho em cada pincelada.”"
+           data-meta="Comentário sobre Arte Sacra • @tacianaottoni">
         <div class="love-stars">★★★★★</div>
         <p>“Cada detalhe dessa Nossa Senhora transmite uma paz indescritível. Dá para sentir o carinho em cada pincelada.”</p>
-        <div class="love-meta">Comentário sobre Arte Sacra • @tacianaottoni</div>
+        <div class="love-card-bottom">
+          <div class="love-meta">Arte Sacra • @tacianaottoni</div>
+          <span class="love-read-hint">Ler +</span>
+        </div>
       </div>
-      <div class="love-card">
+
+      <div class="love-card" role="button" tabindex="0"
+           data-quote="“A borboleta bordada na renda parece real! Que mãos abençoadas e que delicadeza impressionante.”"
+           data-meta="Comentário sobre Bordado 3D em Renda • @tacianaottoni">
         <div class="love-stars">★★★★★</div>
         <p>“A borboleta bordada na renda parece real! Que mãos abençoadas e que delicadeza impressionante.”</p>
-        <div class="love-meta">Comentário sobre Bordado 3D em Renda</div>
+        <div class="love-card-bottom">
+          <div class="love-meta">Bordado 3D em Renda</div>
+          <span class="love-read-hint">Ler +</span>
+        </div>
       </div>
+
       <!-- Duplicado para loop contínuo -->
-      <div class="love-card">
+      <div class="love-card" role="button" tabindex="0"
+           data-quote="“Encantada por mais esse seu trabalho. Reflete você: meigo, lindo e acabamento impecável.”"
+           data-meta="Comentário sobre Taças em Tinta Lustre • @tacianaottoni">
         <div class="love-stars">★★★★★</div>
         <p>“Encantada por mais esse seu trabalho. Reflete você: meigo, lindo e acabamento impecável.”</p>
-        <div class="love-meta">Comentário sobre Taças em Tinta Lustre • @tacianaottoni</div>
+        <div class="love-card-bottom">
+          <div class="love-meta">Taças em Tinta Lustre • @tacianaottoni</div>
+          <span class="love-read-hint">Ler +</span>
+        </div>
       </div>
-      <div class="love-card">
+
+      <div class="love-card" role="button" tabindex="0"
+           data-quote="“Que doçura! Só espero ver muitos outros, apaixonado com minha artista!”"
+           data-meta="Comentário sobre Menina Flor Aquarelada • @tacianaottoni">
         <div class="love-stars">★★★★★</div>
         <p>“Que doçura! Só espero ver muitos outros, apaixonado com minha artista!”</p>
-        <div class="love-meta">Comentário sobre Menina Flor Aquarelada</div>
+        <div class="love-card-bottom">
+          <div class="love-meta">Menina Flor Aquarelada</div>
+          <span class="love-read-hint">Ler +</span>
+        </div>
       </div>
-      <div class="love-card">
+
+      <div class="love-card" role="button" tabindex="0"
+           data-quote="“Cada detalhe dessa Nossa Senhora transmite uma paz indescritível. Dá para sentir o carinho em cada pincelada.”"
+           data-meta="Comentário sobre Arte Sacra • @tacianaottoni">
         <div class="love-stars">★★★★★</div>
         <p>“Cada detalhe dessa Nossa Senhora transmite uma paz indescritível. Dá para sentir o carinho em cada pincelada.”</p>
-        <div class="love-meta">Comentário sobre Arte Sacra • @tacianaottoni</div>
+        <div class="love-card-bottom">
+          <div class="love-meta">Arte Sacra • @tacianaottoni</div>
+          <span class="love-read-hint">Ler +</span>
+        </div>
       </div>
-      <div class="love-card">
+
+      <div class="love-card" role="button" tabindex="0"
+           data-quote="“A borboleta bordada na renda parece real! Que mãos abençoadas e que delicadeza impressionante.”"
+           data-meta="Comentário sobre Bordado 3D em Renda • @tacianaottoni">
         <div class="love-stars">★★★★★</div>
         <p>“A borboleta bordada na renda parece real! Que mãos abençoadas e que delicadeza impressionante.”</p>
-        <div class="love-meta">Comentário sobre Bordado 3D em Renda</div>
+        <div class="love-card-bottom">
+          <div class="love-meta">Bordado 3D em Renda</div>
+          <span class="love-read-hint">Ler +</span>
+        </div>
       </div>
     </div>
   </section>
@@ -2935,6 +3068,18 @@
           </span>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL DE LEITURA AMPLIADA (RECONHECIMENTO)
+  ========================================= -->
+  <div class="love-modal-overlay" id="loveModal" role="dialog" aria-modal="true" aria-label="Mensagem ampliada">
+    <div class="love-modal-card">
+      <button type="button" class="love-modal-close" id="loveModalClose" aria-label="Fechar mensagem">×</button>
+      <div class="love-modal-stars">★★★★★</div>
+      <p class="love-modal-quote" id="loveModalQuote"></p>
+      <div class="love-modal-meta" id="loveModalMeta"></div>
     </div>
   </div>
 
@@ -3355,8 +3500,60 @@
       modal.addEventListener("click", (e) => {
         if (e.target === modal) closeArtModal();
       });
+
+      // =====================================================
+      // 8B. MODAL DE LEITURA AMPLIADA (RECONHECIMENTO)
+      // =====================================================
+      const loveMarquee = document.getElementById("loveMarquee");
+      const loveModal = document.getElementById("loveModal");
+      const loveModalQuote = document.getElementById("loveModalQuote");
+      const loveModalMeta = document.getElementById("loveModalMeta");
+      const loveModalClose = document.getElementById("loveModalClose");
+
+      function openLoveModal(card) {
+        if (!card || !loveModal) return;
+        const quote = card.dataset.quote || card.querySelector("p")?.textContent || "";
+        const meta = card.dataset.meta || card.querySelector(".love-meta")?.textContent || "";
+
+        loveModalQuote.textContent = quote;
+        loveModalMeta.textContent = meta;
+
+        if (loveMarquee) loveMarquee.classList.add("is-paused");
+        loveModal.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        if (lenisInstance) lenisInstance.stop();
+      }
+
+      function closeLoveModal() {
+        if (!loveModal) return;
+        loveModal.classList.remove("is-open");
+        document.body.style.overflow = "";
+        if (loveMarquee) loveMarquee.classList.remove("is-paused");
+        if (lenisInstance) lenisInstance.start();
+      }
+
+      document.querySelectorAll("#loveMarquee .love-card").forEach((card) => {
+        card.addEventListener("click", () => openLoveModal(card));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLoveModal(card);
+          }
+        });
+      });
+
+      if (loveModalClose) loveModalClose.addEventListener("click", closeLoveModal);
+      if (loveModal) {
+        loveModal.addEventListener("click", (e) => {
+          if (e.target === loveModal) closeLoveModal();
+        });
+      }
+
       window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && modal.classList.contains("is-open")) closeArtModal();
+        if (e.key === "Escape") {
+          if (modal.classList.contains("is-open")) closeArtModal();
+          if (loveModal && loveModal.classList.contains("is-open")) closeLoveModal();
+        }
       });
 
       // =====================================================
@@ -3371,7 +3568,7 @@
             halo.style.top = `${e.clientY}px`;
           }, { passive: true });
 
-          document.querySelectorAll("a, button, .acc-panel, .art-card").forEach((el) => {
+          document.querySelectorAll("a, button, .acc-panel, .art-card, .love-card").forEach((el) => {
             el.addEventListener("mouseenter", () => halo.classList.add("active"));
             el.addEventListener("mouseleave", () => halo.classList.remove("active"));
           });
