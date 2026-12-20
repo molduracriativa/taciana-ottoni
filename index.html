@@ -46,7 +46,7 @@
     }
 
     html {
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
       background: var(--surface);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -615,14 +615,18 @@
       line-height: 1.45;
     }
 
+    /* Centralização blindada (sem translateX para nunca conflitar com .hero-reveal-item) */
     .hero-bottom-bar {
       position: absolute;
       bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 0;
+      right: 0;
+      width: 100%;
+      padding: 0 16px;
       z-index: 6;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 14px;
     }
 
@@ -1946,7 +1950,7 @@
         flex-direction: column;
         align-items: stretch;
         justify-content: space-between;
-        padding: 78px 0 calc(54px + env(safe-area-inset-bottom, 0px));
+        padding: 78px 0 calc(58px + env(safe-area-inset-bottom, 0px));
         gap: 0;
       }
 
@@ -2004,7 +2008,10 @@
 
       .hero-bottom-bar {
         bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-        width: calc(100% - 28px);
+        left: 0;
+        right: 0;
+        width: 100%;
+        padding: 0 14px;
         justify-content: center;
         gap: 12px;
       }
@@ -2016,7 +2023,7 @@
 
       .scroll-cue {
         font-size: 0.68rem;
-        letter-spacing: 0.11em;
+        letter-spacing: 0.1em;
       }
 
       .scroll-cue-line {
@@ -2939,11 +2946,32 @@
       "use strict";
 
       // =====================================================
+      // 0. GARANTIA DE ABERTURA SEMPRE NO HERO (TOPO)
+      // =====================================================
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+
+      let lenisInstance = null;
+
+      function ensureHeroTop() {
+        const hash = window.location.hash;
+        if (!hash || hash === "#inicio") {
+          window.scrollTo(0, 0);
+          if (lenisInstance) {
+            lenisInstance.scrollTo(0, { immediate: true });
+          }
+        }
+      }
+
+      ensureHeroTop();
+      window.addEventListener("pageshow", ensureHeroTop);
+
+      // =====================================================
       // 1. CONFIGURAÇÕES PRINCIPAIS
       // =====================================================
       const REVEAL_AT = 2.0;
       const WHATSAPP_NUMBER = "5533988231325";
-      let lenisInstance = null;
 
       const yearEl = document.getElementById("yearNow");
       if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -3036,7 +3064,6 @@
 
         heroVideo.addEventListener("ended", triggerHeroReveal);
 
-        // Garantia absoluta: nunca travar interface se vídeo demorar ou não existir
         revealTimer = setTimeout(() => {
           if (heroVideo.readyState === 0) showHeroFallback();
           triggerHeroReveal();
@@ -3195,20 +3222,16 @@
         if (sourceEl) sourceEl.addEventListener("error", showCustomVideoFallback);
         video.addEventListener("error", showCustomVideoFallback);
 
-        // Eventos nativos mantêm ícone e selo 100% sincronizados
         video.addEventListener("play", () => syncVideoUI(true));
         video.addEventListener("pause", () => syncVideoUI(false));
         video.addEventListener("ended", () => syncVideoUI(false));
 
-        // Estado inicial
         syncVideoUI(!video.paused && !video.ended);
 
-        // Fallback seguro caso o vídeo não exista na prévia
         setTimeout(() => {
           if (video.readyState === 0) showCustomVideoFallback();
         }, 1800);
 
-        // Clique no botão Play/Pause (nunca abre o modal)
         toggleBtn.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -3308,7 +3331,6 @@
         if (lenisInstance) lenisInstance.start();
       }
 
-      // Botões '+' do Acordeão
       document.querySelectorAll(".js-open-modal").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.preventDefault();
@@ -3317,12 +3339,10 @@
         });
       });
 
-      // Cards da Galeria
       artCards.forEach((card) => {
         card.addEventListener("click", () => openArtModal(card));
       });
 
-      // Botões "Ver detalhes" dos cards de Peças Personalizadas
       document.querySelectorAll(".js-open-custom-modal").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.preventDefault();
@@ -3421,8 +3441,10 @@
 
             ScrollTrigger.refresh();
           }
+
+          ensureHeroTop();
         } catch (err) {
-          // Falha silenciosa em CDN nunca trava a página
+          ensureHeroTop();
         }
       });
     })();
