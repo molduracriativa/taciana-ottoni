@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Taciana Ottoni — Porcelanas Pintadas à Mão, Bordado 3D &amp; Telas</title>
-  <meta name="description" content="Arte em porcelana pintada à mão, bordado 3D em renda e telas autorais por Taciana Ottoni, em Mucuri, Teófilo Otoni - MG. Somente com horário marcado e atendimento online." />
+  <meta name="description" content="Arte em porcelana pintada à mão, bordado 3D em renda e telas autorais por Taciana Ottoni, em Mucuri, Teófilo Otoni - MG. Somente com horário marcado — atendimento online." />
   <link rel="icon" type="image/png" href="https://res.cloudinary.com/dtshawz5x/image/upload/v1797722179/favicon_qfbnes.png" />
 
   <!-- Tipografia Editorial & Moderna -->
@@ -46,12 +46,20 @@
     }
 
     html {
-      scroll-behavior: auto;
+      scroll-behavior: smooth;
       background: var(--surface);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
     }
 
     body {
@@ -83,7 +91,7 @@
     }
 
     /* =========================================
-       BARRA DE PROGRESSO DE ROLAGEM + CURSOR
+       BARRA DE PROGRESSO + CURSOR DECORATIVO
     ========================================= */
     .scroll-progress {
       position: fixed;
@@ -115,7 +123,7 @@
     }
 
     .cursor-halo.active {
-      transform: translate(-50%, -50%) scale(1.75);
+      transform: translate(-50%, -50%) scale(1.65);
       background: rgba(168, 209, 154, 0.22);
       border-color: var(--teal-deep);
     }
@@ -125,7 +133,7 @@
     }
 
     /* =========================================
-       PLACEHOLDER ELEGANTE PARA PRÉVIA (FALLBACK)
+       FALLBACK ELEGANTE PARA IMAGENS/VÍDEOS
     ========================================= */
     .asset-fallback {
       position: absolute;
@@ -141,6 +149,7 @@
       background: linear-gradient(145deg, #D5F0FF 0%, #E7F7F2 55%, #DCEFD8 100%);
       color: var(--ink);
       z-index: 0;
+      pointer-events: none;
     }
 
     .asset-fallback::before {
@@ -175,7 +184,7 @@
       font-size: 0.7rem;
       font-weight: 600;
       color: var(--ink-soft);
-      background: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid rgba(98, 182, 203, 0.25);
@@ -196,15 +205,15 @@
       gap: 16px;
       padding: 10px 14px 10px 20px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.76);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 0 14px 40px rgba(37, 52, 58, 0.08);
       z-index: 1000;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo), background 0.35s ease, box-shadow 0.35s ease;
+      transition: opacity 0.85s var(--ease-expo), transform 0.85s var(--ease-expo), background 0.35s ease, box-shadow 0.35s ease;
     }
 
     .hero-revealed .site-header {
@@ -214,8 +223,8 @@
     }
 
     .site-header.scrolled {
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 18px 46px rgba(37, 52, 58, 0.11);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 18px 46px rgba(37, 52, 58, 0.12);
     }
 
     .brand-link {
@@ -246,7 +255,7 @@
       font-size: 0.86rem;
       font-weight: 500;
       color: var(--ink-soft);
-      transition: all 0.3s var(--ease-expo);
+      transition: all 0.25s var(--ease-expo);
       white-space: nowrap;
     }
 
@@ -267,7 +276,7 @@
       color: #FFFFFF;
       font-size: 0.85rem;
       font-weight: 600;
-      transition: transform 0.3s var(--ease-expo), background 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.25s var(--ease-expo), background 0.25s ease, box-shadow 0.25s ease;
       white-space: nowrap;
     }
 
@@ -279,8 +288,8 @@
 
     .mobile-menu-btn {
       display: none;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: rgba(37, 52, 58, 0.06);
       align-items: center;
@@ -289,7 +298,7 @@
     }
 
     /* =========================================
-       HERO CINEMATOGRÁFICO LIMPO (SEM NOME ATRÁS)
+       HERO CINEMATOGRÁFICO (SEM NOME ATRÁS)
     ========================================= */
     .hero {
       position: relative;
@@ -304,7 +313,6 @@
       transition: background-color 0.6s ease;
     }
 
-    /* Orbes sutis de atmosfera */
     .hero-orb {
       position: absolute;
       border-radius: 50%;
@@ -337,7 +345,6 @@
       to { transform: translate(28px, -24px) scale(1.08); }
     }
 
-    /* Camada do Vídeo com mix-blend-mode: multiply */
     .hero-video-stage {
       position: absolute;
       inset: 0;
@@ -356,9 +363,9 @@
       object-position: center 48%;
       mix-blend-mode: multiply;
       filter: contrast(1.04) saturate(1.08);
+      pointer-events: none;
     }
 
-    /* Fallback elegante caso o vídeo local não esteja presente na prévia */
     .hero-fallback-visual {
       position: absolute;
       inset: 0;
@@ -386,15 +393,14 @@
       50% { transform: translateY(-10px) rotate(1.5deg); }
     }
 
-    /* Interface do Hero que entra em REVEAL_AT (2.0s) */
     .hero-ui {
       position: relative;
       z-index: 4;
       width: min(1260px, calc(100% - 40px));
       min-height: 100svh;
-      padding: 120px 0 64px;
+      padding: 120px 0 74px;
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(160px, 0.7fr) minmax(0, 0.85fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(140px, 0.7fr) minmax(0, 0.85fr);
       align-items: end;
       gap: 24px;
       pointer-events: none;
@@ -407,8 +413,8 @@
 
     .hero-reveal-item {
       opacity: 0;
-      transform: translateY(34px);
-      transition: opacity 0.95s var(--ease-expo), transform 0.95s var(--ease-expo);
+      transform: translateY(30px);
+      transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo);
     }
 
     .hero-revealed .hero-reveal-item {
@@ -417,10 +423,10 @@
     }
 
     .hero-revealed .delay-1 { transition-delay: 0.05s; }
-    .hero-revealed .delay-2 { transition-delay: 0.16s; }
-    .hero-revealed .delay-3 { transition-delay: 0.28s; }
-    .hero-revealed .delay-4 { transition-delay: 0.38s; }
-    .hero-revealed .delay-5 { transition-delay: 0.5s; }
+    .hero-revealed .delay-2 { transition-delay: 0.15s; }
+    .hero-revealed .delay-3 { transition-delay: 0.25s; }
+    .hero-revealed .delay-4 { transition-delay: 0.35s; }
+    .hero-revealed .delay-5 { transition-delay: 0.45s; }
 
     .hero-kicker {
       display: inline-flex;
@@ -428,12 +434,12 @@
       gap: 10px;
       padding: 7px 14px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.76);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.95);
       font-size: 0.73rem;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--teal-deep);
       margin-bottom: 18px;
@@ -471,7 +477,7 @@
     .hero-quote {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 1.24rem;
+      font-size: 1.26rem;
       font-weight: 600;
       color: var(--ink);
       max-width: 470px;
@@ -485,11 +491,11 @@
       color: var(--ink-soft);
       max-width: 460px;
       margin-bottom: 26px;
-      background: rgba(243, 250, 254, 0.62);
+      background: rgba(243, 250, 254, 0.68);
       backdrop-filter: blur(10px);
       padding: 12px 16px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.8);
     }
 
     .hero-actions {
@@ -510,13 +516,17 @@
       font-size: 0.92rem;
       font-weight: 600;
       box-shadow: 0 16px 32px rgba(37, 52, 58, 0.18);
-      transition: transform 0.35s var(--ease-expo), background 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.25s var(--ease-expo), background 0.25s ease, box-shadow 0.25s ease;
     }
 
     .btn-primary:hover {
       background: var(--teal-deep);
-      transform: translateY(-3px);
-      box-shadow: 0 20px 40px rgba(62, 142, 158, 0.32);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 38px rgba(62, 142, 158, 0.32);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
     }
 
     .btn-secondary {
@@ -525,21 +535,21 @@
       gap: 8px;
       padding: 14px 22px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.96);
       color: var(--ink);
       font-size: 0.9rem;
       font-weight: 600;
-      transition: transform 0.35s var(--ease-expo), background 0.3s ease;
+      transition: transform 0.25s var(--ease-expo), background 0.25s ease, box-shadow 0.25s ease;
     }
 
     .btn-secondary:hover {
       background: #FFFFFF;
-      transform: translateY(-3px);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(37, 52, 58, 0.1);
     }
 
-    /* Cards flutuantes à direita do Hero */
     .hero-right {
       display: flex;
       flex-direction: column;
@@ -552,16 +562,16 @@
       max-width: 305px;
       padding: 18px 20px;
       border-radius: 22px;
-      background: rgba(255, 255, 255, 0.76);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.94);
       box-shadow: 0 18px 42px rgba(37, 52, 58, 0.08);
-      transition: transform 0.4s var(--ease-expo), box-shadow 0.4s ease;
+      transition: transform 0.35s var(--ease-expo), box-shadow 0.35s ease;
     }
 
     .hero-glass-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       box-shadow: 0 24px 52px rgba(37, 52, 58, 0.13);
     }
 
@@ -602,13 +612,12 @@
       line-height: 1.45;
     }
 
-    /* Botão discreto para repetir o voo + indicador de scroll */
     .hero-bottom-bar {
       position: absolute;
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 5;
+      z-index: 6;
       display: flex;
       align-items: center;
       gap: 14px;
@@ -618,15 +627,15 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 14px;
+      padding: 8px 14px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.76);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.92);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--ink-soft);
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
 
     .replay-btn:hover {
@@ -668,7 +677,7 @@
     }
 
     /* =========================================
-       FAIXA MARQUEE CINEMATOGRÁFICA
+       FAIXA MARQUEE INFINITA
     ========================================= */
     .marquee-band {
       background: var(--ink);
@@ -818,10 +827,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 1.1s var(--ease-expo), filter 0.6s ease, opacity 0.6s ease;
+      transition: transform 1.1s var(--ease-expo), filter 0.6s ease;
       transform: scale(1.12);
       filter: brightness(0.62) saturate(0.85);
       z-index: 0;
+      pointer-events: none;
     }
 
     .acc-panel.is-active .acc-bg {
@@ -835,6 +845,7 @@
       z-index: 1;
       transition: opacity 0.55s ease;
       opacity: 0.9;
+      pointer-events: none;
     }
 
     .acc-panel[data-accent="teal"] .acc-bar-tint {
@@ -855,7 +866,6 @@
 
     .acc-panel.is-active .acc-bar-tint {
       opacity: 0;
-      pointer-events: none;
     }
 
     .acc-scrim {
@@ -882,12 +892,12 @@
       justify-content: space-between;
       padding: 26px 12px 30px;
       color: #FFFFFF;
+      pointer-events: none;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
     .acc-panel.is-active .acc-vertical-label {
       opacity: 0;
-      pointer-events: none;
       transform: scale(0.92);
     }
 
@@ -920,7 +930,7 @@
       opacity: 0;
       transform: translateY(18px);
       pointer-events: none;
-      transition: opacity 0.5s var(--ease-expo) 0.18s, transform 0.6s var(--ease-expo) 0.18s;
+      transition: opacity 0.5s var(--ease-expo) 0.15s, transform 0.6s var(--ease-expo) 0.15s;
     }
 
     .acc-panel.is-active .acc-content {
@@ -979,16 +989,15 @@
       color: #FFFFFF;
     }
 
-    /* Botão '+' com texto circular giratório e animação pulse */
+    /* Botão '+' com Pulse + Texto Circular Giratório (pointer-events seguros) */
     .acc-plus-wrap {
       position: relative;
-      width: 86px;
-      height: 86px;
+      width: 90px;
+      height: 90px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      cursor: pointer;
     }
 
     .acc-circular-svg {
@@ -998,7 +1007,7 @@
       height: 100%;
       animation: spinCircularText 10s linear infinite;
       pointer-events: none;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.38));
     }
 
     .acc-circular-svg text {
@@ -1021,21 +1030,20 @@
 
     .acc-plus-btn {
       position: relative;
-      z-index: 2;
-      width: 46px;
-      height: 46px;
+      z-index: 10;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: #FFFFFF;
       color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 500;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
       animation: plusBreath 2s ease-in-out infinite;
-      transition: transform 0.35s var(--ease-expo), background 0.3s ease, color 0.3s ease;
-      flex-shrink: 0;
+      transition: transform 0.3s var(--ease-expo), background 0.25s ease, color 0.25s ease;
     }
 
     .acc-plus-btn::before,
@@ -1044,8 +1052,8 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 2px solid rgba(194, 233, 255, 0.9);
-      background: rgba(255, 255, 255, 0.24);
+      border: 2px solid rgba(194, 233, 255, 0.92);
+      background: rgba(255, 255, 255, 0.22);
       z-index: -1;
       pointer-events: none;
       animation: plusPulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
@@ -1056,14 +1064,8 @@
     }
 
     @keyframes plusPulseRing {
-      0% {
-        transform: scale(1);
-        opacity: 0.85;
-      }
-      100% {
-        transform: scale(1.78);
-        opacity: 0;
-      }
+      0% { transform: scale(1); opacity: 0.85; }
+      100% { transform: scale(1.78); opacity: 0; }
     }
 
     @keyframes plusBreath {
@@ -1071,9 +1073,9 @@
       50% { transform: scale(1.07); }
     }
 
-    .acc-plus-wrap:hover .acc-plus-btn {
+    .acc-plus-btn:hover {
       animation: none;
-      transform: scale(1.14) rotate(90deg);
+      transform: scale(1.12) rotate(90deg);
       background: var(--sage);
       color: var(--ink);
     }
@@ -1096,7 +1098,7 @@
       color: var(--ink-soft);
       font-size: 0.86rem;
       font-weight: 600;
-      transition: all 0.3s var(--ease-expo);
+      transition: all 0.25s var(--ease-expo);
     }
 
     .filter-btn:hover {
@@ -1124,14 +1126,14 @@
       overflow: hidden;
       border: 1px solid rgba(98, 182, 203, 0.16);
       box-shadow: var(--shadow-soft);
-      transition: transform 0.45s var(--ease-expo), box-shadow 0.45s ease;
-      transform-style: preserve-3d;
+      transition: transform 0.35s var(--ease-expo), box-shadow 0.35s ease;
       cursor: pointer;
       display: flex;
       flex-direction: column;
     }
 
     .art-card:hover {
+      transform: translateY(-6px);
       box-shadow: var(--shadow-float);
     }
 
@@ -1152,11 +1154,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.8s var(--ease-expo);
+      transition: transform 0.7s var(--ease-expo);
     }
 
     .art-card:hover .art-thumb img {
-      transform: scale(1.08);
+      transform: scale(1.07);
     }
 
     .art-cat-badge {
@@ -1173,6 +1175,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--teal-deep);
+      pointer-events: none;
     }
 
     .art-body {
@@ -1207,7 +1210,7 @@
       font-weight: 700;
       color: var(--teal-deep);
       margin-top: 4px;
-      transition: gap 0.3s ease;
+      transition: gap 0.25s ease;
     }
 
     .art-card:hover .art-cta-link {
@@ -1215,7 +1218,7 @@
     }
 
     /* =========================================
-       SEÇÃO 3 — PEÇAS PERSONALIZADAS
+       SEÇÃO 3 — PEÇAS PERSONALIZADAS (2 VÍDEOS)
     ========================================= */
     .custom-section {
       background: linear-gradient(135deg, #D9F1FF 0%, #EFF9F3 100%);
@@ -1224,7 +1227,7 @@
 
     .custom-grid {
       display: grid;
-      grid-template-columns: 1fr 1.05fr;
+      grid-template-columns: 1fr 1.08fr;
       gap: 48px;
       align-items: center;
     }
@@ -1241,10 +1244,10 @@
       gap: 14px;
       padding: 16px 18px;
       border-radius: 18px;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow: 0 12px 30px rgba(37, 52, 58, 0.05);
-      transition: transform 0.35s var(--ease-expo);
+      transition: transform 0.3s var(--ease-expo);
     }
 
     .custom-feat-item:hover {
@@ -1288,61 +1291,54 @@
       background: #FFFFFF;
       padding: 10px;
       box-shadow: var(--shadow-float);
-      cursor: pointer;
-      transition: transform 0.4s var(--ease-expo), box-shadow 0.4s ease;
+      transition: transform 0.35s var(--ease-expo), box-shadow 0.35s ease;
     }
 
     .custom-photo-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       box-shadow: 0 32px 72px rgba(37, 52, 58, 0.18);
     }
 
     .custom-photo-card.offset {
-      margin-top: 42px;
+      margin-top: 38px;
     }
 
-    .custom-photo-media {
+    .video-media-box {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 4 / 5;
       border-radius: 18px;
       overflow: hidden;
       background: linear-gradient(145deg, #D5F0FF 0%, #E7F7F2 55%, #DCEFD8 100%);
     }
 
-    .custom-photo-media img,
-    .custom-photo-media video.custom-media {
+    .video-media-box video.custom-video {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.7s var(--ease-expo);
-    }
-
-    .custom-photo-card:hover .custom-photo-media img,
-    .custom-photo-card:hover .custom-photo-media video.custom-media {
-      transform: scale(1.04);
+      display: block;
     }
 
     .video-badge-glass {
       position: absolute;
       top: 12px;
       left: 12px;
-      z-index: 3;
+      z-index: 10;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 12px;
       border-radius: var(--radius-pill);
-      background: rgba(37, 52, 58, 0.62);
+      background: rgba(37, 52, 58, 0.68);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #FFFFFF;
       font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       pointer-events: none;
     }
 
@@ -1351,48 +1347,89 @@
       height: 6px;
       border-radius: 50%;
       background: var(--sage);
-      animation: pulseDot 1.8s ease-in-out infinite;
+      transition: background 0.25s ease;
     }
 
-    .video-ctrl-btn {
+    .video-badge-glass.is-paused .video-badge-dot {
+      background: #CBD5E1;
+    }
+
+    /* Botão Play/Pause sempre acessível e com z-index alto */
+    .video-toggle-btn {
       position: absolute;
       bottom: 12px;
       right: 12px;
-      z-index: 4;
-      width: 38px;
-      height: 38px;
+      z-index: 20;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       color: var(--ink);
+      border: 1px solid rgba(37, 52, 58, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-      transition: transform 0.3s var(--ease-expo), background 0.3s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s var(--ease-expo), background 0.2s ease, color 0.2s ease;
     }
 
-    .video-ctrl-btn:hover {
-      transform: scale(1.1);
+    .video-toggle-btn:hover {
+      transform: scale(1.08);
       background: #FFFFFF;
       color: var(--teal-deep);
     }
 
-    .custom-photo-cap {
+    .video-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .custom-photo-footer {
       padding: 12px 8px 6px;
       display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .custom-photo-cap {
+      display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-      font-weight: 600;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .custom-photo-cap strong {
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--ink);
     }
 
     .custom-photo-cap span {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
+      font-weight: 700;
       color: var(--teal-deep);
       text-transform: uppercase;
       letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .custom-detail-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      padding: 4px 0;
+      transition: gap 0.25s ease, color 0.25s ease;
+    }
+
+    .custom-detail-btn:hover {
+      gap: 10px;
+      color: var(--ink);
     }
 
     /* =========================================
@@ -1542,6 +1579,7 @@
       border-radius: 3px;
       overflow: hidden;
       z-index: 0;
+      pointer-events: none;
     }
 
     .steps-progress-fill {
@@ -1557,11 +1595,11 @@
       border-radius: 26px;
       padding: 28px;
       border: 1px solid rgba(98, 182, 203, 0.2);
-      transition: transform 0.4s var(--ease-expo), box-shadow 0.4s ease;
+      transition: transform 0.35s var(--ease-expo), box-shadow 0.35s ease;
     }
 
     .step-card:hover {
-      transform: translateY(-8px);
+      transform: translateY(-6px);
       box-shadow: var(--shadow-soft);
     }
 
@@ -1594,7 +1632,7 @@
     }
 
     /* =========================================
-       SEÇÃO 6 — CARINHO DE QUEM ADMIRA
+       SEÇÃO 6 — RECONHECIMENTO (MARQUEE)
     ========================================= */
     .love-section {
       background: var(--surface);
@@ -1662,9 +1700,9 @@
       margin: 0 auto;
       padding: clamp(36px, 5vw, 60px);
       border-radius: 34px;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow: var(--shadow-float);
     }
 
@@ -1705,7 +1743,7 @@
 
     footer {
       background: var(--ink);
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.82);
       padding: 36px 0;
       font-size: 0.84rem;
     }
@@ -1729,12 +1767,12 @@
     }
 
     /* =========================================
-       MODAL LIGHTBOX DAS PEÇAS
+       MODAL LIGHTBOX UNIFICADO (FOTO + VÍDEO)
     ========================================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(20, 32, 38, 0.72);
+      background: rgba(20, 32, 38, 0.74);
       backdrop-filter: blur(12px);
       z-index: 2000;
       display: flex;
@@ -1743,7 +1781,7 @@
       padding: 20px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.3s ease;
     }
 
     .modal-overlay.is-open {
@@ -1753,14 +1791,15 @@
 
     .modal-card {
       width: min(920px, 100%);
+      max-height: 92vh;
       background: #FFFFFF;
       border-radius: 28px;
       overflow: hidden;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       box-shadow: 0 36px 90px rgba(0, 0, 0, 0.35);
-      transform: translateY(24px) scale(0.96);
-      transition: transform 0.45s var(--ease-expo);
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.4s var(--ease-expo);
       position: relative;
     }
 
@@ -1772,16 +1811,16 @@
       position: relative;
       background: var(--bg);
       min-height: 360px;
+      max-height: 80vh;
     }
 
     .modal-img-wrap img,
     .modal-img-wrap video {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
 
     .modal-info {
@@ -1790,28 +1829,30 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
+      overflow-y: auto;
     }
 
     .modal-close {
       position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 40px;
-      height: 40px;
+      top: 14px;
+      right: 14px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       color: var(--ink);
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-      z-index: 3;
-      transition: transform 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      z-index: 10;
+      transition: transform 0.25s ease, background 0.2s ease;
     }
 
     .modal-close:hover {
       transform: rotate(90deg);
+      background: #FFFFFF;
     }
 
     /* =========================================
@@ -1861,7 +1902,7 @@
         left: 0;
         right: 0;
         flex-direction: column;
-        background: rgba(255, 255, 255, 0.97);
+        background: rgba(255, 255, 255, 0.98);
         padding: 12px;
         border-radius: 22px;
         box-shadow: var(--shadow-float);
@@ -1881,7 +1922,7 @@
       }
       .acc-panel.is-active {
         flex: none;
-        height: 440px;
+        height: 450px;
       }
       .acc-vertical-label {
         flex-direction: row;
@@ -1923,17 +1964,17 @@
        NAVBAR FLUTUANTE ESTILO PILL
   ========================================= -->
   <header class="site-header" id="siteHeader">
-    <a href="#inicio" class="brand-link" aria-label="Taciana Ottoni Início">
+    <a href="#inicio" class="brand-link js-nav-link" aria-label="Taciana Ottoni Início">
       <img src="https://res.cloudinary.com/dtshawz5x/image/upload/v1797722166/IDENTIDADE_PRINCIPAL_gjgffe.png" alt="Logo Taciana Ottoni" />
     </a>
 
     <nav class="nav-pill-group" id="navMenu" aria-label="Navegação principal">
-      <a href="#inicio" class="is-active">Início</a>
-      <a href="#destaques">Destaques</a>
-      <a href="#galeria">Galeria</a>
-      <a href="#personalizados">Personalizados</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#encomendar">Encomendar</a>
+      <a href="#inicio" class="js-nav-link is-active">Início</a>
+      <a href="#destaques" class="js-nav-link">Destaques</a>
+      <a href="#galeria" class="js-nav-link">Galeria</a>
+      <a href="#personalizados" class="js-nav-link">Personalizados</a>
+      <a href="#sobre" class="js-nav-link">Sobre</a>
+      <a href="#encomendar" class="js-nav-link">Encomendar</a>
     </nav>
 
     <div style="display:flex;align-items:center;gap:8px;">
@@ -1941,20 +1982,20 @@
         <span>Encomendar</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
       </a>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
     </div>
   </header>
 
   <!-- =========================================
-       HERO CINEMATOGRÁFICO (LIMPO, SEM NOME ATRÁS)
+       HERO CINEMATOGRÁFICO (SEM NOME ATRÁS)
   ========================================= -->
   <section class="hero" id="inicio">
     <div class="hero-orb hero-orb-1"></div>
     <div class="hero-orb hero-orb-2"></div>
 
-    <!-- Fallback delicado exibido automaticamente na prévia se o MP4 local não estiver carregado -->
+    <!-- Fallback delicado exibido apenas se o MP4 local não existir na prévia -->
     <div class="hero-fallback-visual" id="heroFallbackVisual" aria-hidden="true">
       <svg class="hero-svg-bird" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -1964,9 +2005,7 @@
             <stop offset="100%" stop-color="#8BC48A"/>
           </linearGradient>
         </defs>
-        <!-- Galho fino -->
         <path d="M188 312 C192 272, 186 238, 174 204" stroke="#5D6763" stroke-width="3.2" stroke-linecap="round"/>
-        <!-- Silhueta artística do beija-flor -->
         <path d="M110 116 L154 123 C163 114, 176 113, 185 121 C199 134, 214 152, 232 178 C215 174, 201 171, 188 175 C175 180, 169 193, 173 204 C162 197, 157 183, 160 168 C162 156, 159 144, 151 135 L110 116 Z" fill="url(#birdGrad)" opacity="0.88"/>
         <path d="M186 130 C216 108, 250 100, 274 104 C256 126, 234 146, 206 158" stroke="url(#birdGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
         <path d="M192 142 C218 134, 242 134, 260 140 C244 156, 224 166, 202 170" stroke="#62B6CB" stroke-width="3.5" stroke-linecap="round" opacity="0.58"/>
@@ -1981,12 +2020,12 @@
       </video>
     </div>
 
-    <!-- Interface revelada exatamente em REVEAL_AT (2.0s) -->
+    <!-- Interface revelada em REVEAL_AT (2.0s) -->
     <div class="hero-ui">
       <div class="hero-left">
         <div class="hero-kicker hero-reveal-item delay-1">
           <span class="dot"></span>
-          Mucuri, Teófilo Otoni - MG &bull; Atendimento Online
+          Mucuri, Teófilo Otoni - MG &bull; Horário marcado &amp; Online
         </div>
         <h1 class="hero-title hero-reveal-item delay-2">
           Arte em porcelana e <em>bordado à mão</em>, feita peça por peça.
@@ -1998,11 +2037,11 @@
           Porcelanas pintadas à mão, pintura de agulha 3D em renda e telas autorais que unem fé, natureza e exclusividade.
         </p>
         <div class="hero-actions hero-reveal-item delay-4">
-          <a href="#destaques" class="btn-primary magnetic">
+          <a href="#destaques" class="btn-primary js-nav-link">
             Explorar peças em destaque
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
-          <a href="#" class="btn-secondary magnetic js-whatsapp" data-msg="Olá Taciana! Gostaria de conhecer as peças disponíveis no seu ateliê.">
+          <a href="#" class="btn-secondary js-whatsapp" data-msg="Olá Taciana! Gostaria de conhecer as peças disponíveis no seu ateliê.">
             Falar no WhatsApp
           </a>
         </div>
@@ -2011,7 +2050,7 @@
       <!-- Coluna central livre para o pouso do beija-flor -->
       <div aria-hidden="true"></div>
 
-      <!-- Cards flutuantes à direita -->
+      <!-- Cards glassmórficos à direita -->
       <div class="hero-right">
         <div class="hero-glass-card hero-reveal-item delay-3">
           <div class="card-badge-row">
@@ -2038,7 +2077,7 @@
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         Repetir voo
       </button>
-      <a href="#destaques" class="scroll-cue">
+      <a href="#destaques" class="scroll-cue js-nav-link">
         <span>Role para descobrir</span>
         <span class="scroll-cue-line"></span>
       </a>
@@ -2110,12 +2149,12 @@
                 <span class="acc-tag">Arte Sacra</span>
                 <span class="acc-tag">Pintura à mão</span>
               </div>
-              <div class="acc-plus-wrap js-open-modal" role="button" tabindex="0" aria-label="Ver detalhes de Nossa Senhora das Graças">
+              <div class="acc-plus-wrap">
                 <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
                   <defs><path id="circlePath1" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
                   <text><textPath href="#circlePath1" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
                 </svg>
-                <button type="button" class="acc-plus-btn" tabindex="-1">+</button>
+                <button type="button" class="acc-plus-btn js-open-modal" aria-label="Ver detalhes de Nossa Senhora das Graças">+</button>
               </div>
             </div>
           </div>
@@ -2146,12 +2185,12 @@
                 <span class="acc-tag">Interior Design</span>
                 <span class="acc-tag">Exclusiva</span>
               </div>
-              <div class="acc-plus-wrap js-open-modal" role="button" tabindex="0" aria-label="Ver detalhes de Golfinho em Ouro Matte">
+              <div class="acc-plus-wrap">
                 <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
                   <defs><path id="circlePath2" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
                   <text><textPath href="#circlePath2" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
                 </svg>
-                <button type="button" class="acc-plus-btn" tabindex="-1">+</button>
+                <button type="button" class="acc-plus-btn js-open-modal" aria-label="Ver detalhes de Golfinho em Ouro Matte">+</button>
               </div>
             </div>
           </div>
@@ -2182,12 +2221,12 @@
                 <span class="acc-tag">30&times;40 cm</span>
                 <span class="acc-tag">Joias da Natureza</span>
               </div>
-              <div class="acc-plus-wrap js-open-modal" role="button" tabindex="0" aria-label="Ver detalhes de Tela Tucanos">
+              <div class="acc-plus-wrap">
                 <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
                   <defs><path id="circlePath3" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
                   <text><textPath href="#circlePath3" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
                 </svg>
-                <button type="button" class="acc-plus-btn" tabindex="-1">+</button>
+                <button type="button" class="acc-plus-btn js-open-modal" aria-label="Ver detalhes de Tela Tucanos">+</button>
               </div>
             </div>
           </div>
@@ -2218,12 +2257,12 @@
                 <span class="acc-tag">Pintura de Agulha</span>
                 <span class="acc-tag">Emoldurada</span>
               </div>
-              <div class="acc-plus-wrap js-open-modal" role="button" tabindex="0" aria-label="Ver detalhes de Borboleta Morpho Rhethenor">
+              <div class="acc-plus-wrap">
                 <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
                   <defs><path id="circlePath4" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
                   <text><textPath href="#circlePath4" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
                 </svg>
-                <button type="button" class="acc-plus-btn" tabindex="-1">+</button>
+                <button type="button" class="acc-plus-btn js-open-modal" aria-label="Ver detalhes de Borboleta Morpho Rhethenor">+</button>
               </div>
             </div>
           </div>
@@ -2254,12 +2293,12 @@
                 <span class="acc-tag">Flores &amp; Borboletas</span>
                 <span class="acc-tag">Peça Única</span>
               </div>
-              <div class="acc-plus-wrap js-open-modal" role="button" tabindex="0" aria-label="Ver detalhes de O Sonho de uma Ninfa">
+              <div class="acc-plus-wrap">
                 <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
                   <defs><path id="circlePath5" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
                   <text><textPath href="#circlePath5" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
                 </svg>
-                <button type="button" class="acc-plus-btn" tabindex="-1">+</button>
+                <button type="button" class="acc-plus-btn js-open-modal" aria-label="Ver detalhes de O Sonho de uma Ninfa">+</button>
               </div>
             </div>
           </div>
@@ -2284,16 +2323,16 @@
       </div>
 
       <div class="filter-bar gs-reveal" role="tablist" aria-label="Filtrar obras por categoria">
-        <button class="filter-btn is-active" data-filter="all">Todas (8)</button>
-        <button class="filter-btn" data-filter="porcelana">Porcelana</button>
-        <button class="filter-btn" data-filter="bordado">Bordado 3D</button>
-        <button class="filter-btn" data-filter="telas">Telas</button>
-        <button class="filter-btn" data-filter="personalizado">Personalizados</button>
+        <button type="button" class="filter-btn is-active" data-filter="all">Todas (8)</button>
+        <button type="button" class="filter-btn" data-filter="porcelana">Porcelana</button>
+        <button type="button" class="filter-btn" data-filter="bordado">Bordado 3D</button>
+        <button type="button" class="filter-btn" data-filter="telas">Telas</button>
+        <button type="button" class="filter-btn" data-filter="personalizado">Personalizados</button>
       </div>
 
       <div class="gallery-grid" id="galleryGrid">
         <!-- 1 -->
-        <article class="art-card tilt-card gs-card" data-category="porcelana"
+        <article class="art-card gs-card" data-category="porcelana"
                  data-title="Nossa Senhora das Graças" data-cat="Porcelana • Arte Sacra"
                  data-img="assets/galeria1.webp"
                  data-desc="Imagem sacra em porcelana pintada à mão. Uma das obras mais queridas do ateliê, perfeita para abençoar e iluminar o lar.">
@@ -2311,7 +2350,7 @@
         </article>
 
         <!-- 2 -->
-        <article class="art-card tilt-card gs-card" data-category="porcelana"
+        <article class="art-card gs-card" data-category="porcelana"
                  data-title="Golfinho em Ouro Matte" data-cat="Porcelana Decorativa"
                  data-img="assets/galeria2.webp"
                  data-desc="Peça decorativa em porcelana com aplicação artesanal de ouro matte, unindo leveza e sofisticação.">
@@ -2329,7 +2368,7 @@
         </article>
 
         <!-- 3 -->
-        <article class="art-card tilt-card gs-card" data-category="telas"
+        <article class="art-card gs-card" data-category="telas"
                  data-title="Tela Tucanos — Joias da Natureza" data-cat="Óleo sobre Tela • 30×40 cm"
                  data-img="assets/galeria3.webp"
                  data-desc="Pintura autoral em óleo sobre tela (30×40 cm) da Série Joias da Natureza, celebrando as cores vivas das aves brasileiras.">
@@ -2347,7 +2386,7 @@
         </article>
 
         <!-- 4 -->
-        <article class="art-card tilt-card gs-card" data-category="porcelana"
+        <article class="art-card gs-card" data-category="porcelana"
                  data-title="Xícara de Chá Sonhos da Alice" data-cat="Porcelana Pintada à Mão"
                  data-img="assets/galeria4.webp"
                  data-desc="Xícara de chá pintada à mão com inspiração lúdica e detalhes encantadores para transformar a pausa do chá em poesia.">
@@ -2365,7 +2404,7 @@
         </article>
 
         <!-- 5 -->
-        <article class="art-card tilt-card gs-card" data-category="bordado"
+        <article class="art-card gs-card" data-category="bordado"
                  data-title="Borboleta Morpho Rhethenor" data-cat="Bordado 3D em Renda"
                  data-img="assets/galeria5.webp"
                  data-desc="Pintura de agulha tridimensional bordada à mão em renda e emoldurada com acabamento de galeria.">
@@ -2383,7 +2422,7 @@
         </article>
 
         <!-- 6 -->
-        <article class="art-card tilt-card gs-card" data-category="porcelana"
+        <article class="art-card gs-card" data-category="porcelana"
                  data-title="Prato Amor-Perfeito" data-cat="Porcelana • Decalques + Pintura"
                  data-img="assets/galeria6.webp"
                  data-desc="Prato decorativo e de mesa posta combinando decalques selecionados e pintura manual minuciosa.">
@@ -2401,7 +2440,7 @@
         </article>
 
         <!-- 7 -->
-        <article class="art-card tilt-card gs-card" data-category="porcelana"
+        <article class="art-card gs-card" data-category="porcelana"
                  data-title="O Sonho de uma Ninfa" data-cat="Peça Autoral em Porcelana"
                  data-img="assets/galeria7.webp"
                  data-desc="Cabeça decorativa de porcelana repleta de flores e borboletas pintadas à mão. Obra poética e colecionável.">
@@ -2419,7 +2458,7 @@
         </article>
 
         <!-- 8 -->
-        <article class="art-card tilt-card gs-card" data-category="personalizado"
+        <article class="art-card gs-card" data-category="personalizado"
                  data-title="Anjinha da Lara" data-cat="Peça Personalizada"
                  data-img="assets/galeria8.webp"
                  data-desc="Peça personalizada em porcelana criada especialmente com o nome da criança — uma lembrança afetiva para guardar por toda a vida.">
@@ -2440,7 +2479,7 @@
   </section>
 
   <!-- =========================================
-       SEÇÃO 3 — PEÇAS PERSONALIZADAS
+       SEÇÃO 3 — PEÇAS PERSONALIZADAS (2 VÍDEOS)
   ========================================= -->
   <section class="content-section custom-section" id="personalizados">
     <div class="container">
@@ -2476,7 +2515,7 @@
             </div>
           </div>
 
-          <a href="#" class="btn-primary magnetic js-whatsapp" data-msg="Olá Taciana! Quero conversar sobre uma peça personalizada sob encomenda.">
+          <a href="#" class="btn-primary js-whatsapp" data-msg="Olá Taciana! Quero conversar sobre uma peça personalizada sob encomenda.">
             Solicitar encomenda personalizada
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
@@ -2484,52 +2523,68 @@
 
         <div class="custom-visuals">
           <!-- Card 1: Vídeo Taças em Tinta Lustre -->
-          <article class="custom-photo-card parallax-slow js-custom-modal"
+          <article class="custom-photo-card"
                    data-title="Taças em Tinta Lustre"
                    data-cat="Personalizado • Ouro & Libélulas"
                    data-img="assets/personalizado1.webp"
                    data-video="assets/personalizado1.mp4"
                    data-desc="Taças pintadas à mão com tinta lustre — uma tinta especial que contém ouro na fórmula e proporciona brilho único. Finalizadas com iniciais personalizadas e libélulas em ouro para vidro.">
-            <div class="custom-photo-media js-video-card-wrap" data-fallback-title="Taças em Tinta Lustre" data-fallback-file="assets/personalizado1.mp4">
-              <span class="video-badge-glass">
+            <div class="video-media-box" data-title="Taças em Tinta Lustre" data-file="assets/personalizado1.mp4">
+              <span class="video-badge-glass" data-badge>
                 <span class="video-badge-dot"></span>
-                Vídeo &bull; Em movimento
+                <span class="video-badge-text">Em reprodução</span>
               </span>
-              <video class="custom-media js-custom-video" autoplay muted loop playsinline poster="assets/personalizado1.webp">
+              <video class="custom-video" autoplay muted loop playsinline preload="metadata" poster="assets/personalizado1.webp">
                 <source src="assets/personalizado1.mp4" type="video/mp4" />
               </video>
-              <button type="button" class="video-ctrl-btn js-video-toggle" aria-label="Pausar ou reproduzir vídeo das Taças em Tinta Lustre">
-                <svg class="js-video-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <button type="button" class="video-toggle-btn" aria-label="Pausar vídeo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" rx="1"/>
+                  <rect x="14" y="4" width="4" height="16" rx="1"/>
+                </svg>
               </button>
             </div>
-            <div class="custom-photo-cap">
-              Taças em Tinta Lustre
-              <span>Ouro &amp; Libélulas</span>
+            <div class="custom-photo-footer">
+              <div class="custom-photo-cap">
+                <strong>Taças em Tinta Lustre</strong>
+                <span>Ouro &amp; Libélulas</span>
+              </div>
+              <button type="button" class="custom-detail-btn js-open-custom-modal">
+                Ver detalhes em tela maior &rarr;
+              </button>
             </div>
           </article>
 
           <!-- Card 2: Vídeo Menina Flor Aquarelada -->
-          <article class="custom-photo-card offset parallax-fast js-custom-modal"
+          <article class="custom-photo-card offset"
                    data-title="Menina Flor Aquarelada"
                    data-cat="Personalizado • Aquarela & Strass Swarovski"
                    data-img="assets/personalizado2.webp"
                    data-video="assets/personalizado2.mp4"
-                   data-desc="Menina Flor Aquarelada pintada à mão sob encomenda para decorar quarto infantil (ex.: Isis), personalizada com o nome da criança e delicadamente adornada com strass Swarovski.">
-            <div class="custom-photo-media js-video-card-wrap" data-fallback-title="Menina Flor Aquarelada" data-fallback-file="assets/personalizado2.mp4">
-              <span class="video-badge-glass">
+                   data-desc="Quadro em aquarela pintado à mão para quarto infantil, personalizado com o nome da criança e adornado com delicados strass Swarovski.">
+            <div class="video-media-box" data-title="Menina Flor Aquarelada" data-file="assets/personalizado2.mp4">
+              <span class="video-badge-glass" data-badge>
                 <span class="video-badge-dot"></span>
-                Vídeo &bull; Em movimento
+                <span class="video-badge-text">Em reprodução</span>
               </span>
-              <video class="custom-media js-custom-video" autoplay muted loop playsinline poster="assets/personalizado2.webp">
+              <video class="custom-video" autoplay muted loop playsinline preload="metadata" poster="assets/personalizado2.webp">
                 <source src="assets/personalizado2.mp4" type="video/mp4" />
               </video>
-              <button type="button" class="video-ctrl-btn js-video-toggle" aria-label="Pausar ou reproduzir vídeo da Menina Flor Aquarelada">
-                <svg class="js-video-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <button type="button" class="video-toggle-btn" aria-label="Pausar vídeo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" rx="1"/>
+                  <rect x="14" y="4" width="4" height="16" rx="1"/>
+                </svg>
               </button>
             </div>
-            <div class="custom-photo-cap">
-              Menina Flor Aquarelada
-              <span>Aquarela &amp; Strass Swarovski</span>
+            <div class="custom-photo-footer">
+              <div class="custom-photo-cap">
+                <strong>Menina Flor Aquarelada</strong>
+                <span>Aquarela &amp; Swarovski</span>
+              </div>
+              <button type="button" class="custom-detail-btn js-open-custom-modal">
+                Ver detalhes em tela maior &rarr;
+              </button>
             </div>
           </article>
         </div>
@@ -2543,7 +2598,7 @@
   <section class="content-section" id="sobre">
     <div class="container">
       <div class="about-grid">
-        <div class="about-photo-frame gs-reveal parallax-slow">
+        <div class="about-photo-frame gs-reveal">
           <div class="about-photo-media">
             <img class="js-asset-img" src="assets/sobre1.webp" data-label="Taciana Ottoni no Ateliê" alt="Taciana Ottoni no ateliê" loading="lazy" />
           </div>
@@ -2634,7 +2689,7 @@
   </section>
 
   <!-- =========================================
-       SEÇÃO 6 — CARINHO DE QUEM ADMIRA
+       SEÇÃO 6 — RECONHECIMENTO
   ========================================= -->
   <section class="content-section love-section">
     <div class="container">
@@ -2706,11 +2761,11 @@
           Converse diretamente com a Taciana pelo WhatsApp para consultar peças disponíveis ou criar uma encomenda personalizada cheia de significado.
         </p>
         <div class="cta-buttons">
-          <a href="#" class="btn-primary magnetic js-whatsapp" data-msg="Olá Taciana! Vim pela sua página e gostaria de consultar peças disponíveis e encomendas.">
+          <a href="#" class="btn-primary js-whatsapp" data-msg="Olá Taciana! Vim pela sua página e gostaria de consultar peças disponíveis e encomendas.">
             Conversar no WhatsApp
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
-          <a href="https://www.instagram.com/tacianaottoni/" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic">
+          <a href="https://www.instagram.com/tacianaottoni/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
             Seguir @tacianaottoni
           </a>
         </div>
@@ -2727,23 +2782,23 @@
         &copy; <span id="yearNow">2026</span> Taciana Ottoni &bull; Mucuri, Teófilo Otoni - MG, Brasil &bull; Somente com horário marcado — atendimento online
       </div>
       <div class="footer-links">
-        <a href="#destaques">Destaques</a>
-        <a href="#galeria">Galeria</a>
-        <a href="#personalizados">Personalizados</a>
+        <a href="#destaques" class="js-nav-link">Destaques</a>
+        <a href="#galeria" class="js-nav-link">Galeria</a>
+        <a href="#personalizados" class="js-nav-link">Personalizados</a>
         <a href="https://www.instagram.com/tacianaottoni/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
   </footer>
 
   <!-- =========================================
-       MODAL LIGHTBOX DAS PEÇAS (IMAGEM E VÍDEO)
+       MODAL LIGHTBOX UNIFICADO (FOTO + VÍDEO)
   ========================================= -->
   <div class="modal-overlay" id="artModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <button type="button" class="modal-close" id="modalClose" aria-label="Fechar">&times;</button>
       <div class="modal-img-wrap" id="modalImgWrap">
         <img id="modalImg" src="" alt="" />
-        <video id="modalVideo" autoplay muted loop playsinline controls style="display:none;"></video>
+        <video id="modalVideo" controls playsinline loop style="display:none;"></video>
       </div>
       <div class="modal-info">
         <div>
@@ -2764,245 +2819,502 @@
   </div>
 
   <!-- =========================================
-       CONFIGURAÇÃO & ANIMAÇÕES CINEMATOGRÁFICAS
+       SCRIPT COMPLETO E À PROVA DE FALHAS
   ========================================= -->
   <script>
-    // =====================================================
-    // MODAL LIGHTBOX UNIFICADO (IMAGEM E VÍDEO)
-    // =====================================================
-    const modal = document.getElementById("artModal");
-    const modalImgWrap = document.getElementById("modalImgWrap");
-    const modalImg = document.getElementById("modalImg");
-    const modalVideo = document.getElementById("modalVideo");
-    const modalCat = document.getElementById("modalCat");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalDesc = document.getElementById("modalDesc");
-    const modalWhatsapp = document.getElementById("modalWhatsapp");
+    (function () {
+      "use strict";
 
-    modalImg.addEventListener("error", () => applyAssetFallback(modalImg));
-    modalVideo.addEventListener("error", () => {
-      modalVideo.style.display = "none";
-      if (!modalImgWrap.querySelector(".asset-fallback")) {
+      // =====================================================
+      // 1. CONFIGURAÇÕES PRINCIPAIS
+      // =====================================================
+      const REVEAL_AT = 2.0;
+      const WHATSAPP_NUMBER = "5533988231325";
+      let lenisInstance = null;
+
+      const yearEl = document.getElementById("yearNow");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      function buildWaLink(message) {
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      }
+
+      document.querySelectorAll(".js-whatsapp").forEach((el) => {
+        el.href = buildWaLink(el.dataset.msg || "Olá Taciana! Gostaria de saber mais sobre suas peças.");
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+      });
+
+      // =====================================================
+      // 2. FALLBACK ELEGANTE PARA IMAGENS AUSENTES NA PRÉVIA
+      // =====================================================
+      function applyAssetFallback(img) {
+        if (!img || img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = "true";
+        img.style.opacity = "0";
+        const parent = img.parentElement;
+        if (!parent || parent.querySelector(".asset-fallback")) return;
+
+        const fileName = img.getAttribute("src") || "assets/imagem.webp";
+        const label = img.dataset.label || img.alt || "Peça Autoral";
         const box = document.createElement("div");
         box.className = "asset-fallback";
         box.innerHTML = `
-          <span class="asset-fallback-kicker">Vídeo Personalizado &bull; Ateliê</span>
-          <strong class="asset-fallback-title">${modalTitle.textContent}</strong>
-          <span class="asset-fallback-file">${modalVideo.dataset.srcPath || "assets/video.mp4"}</span>
+          <span class="asset-fallback-kicker">Taciana Ottoni &bull; Ateliê</span>
+          <strong class="asset-fallback-title">${label}</strong>
+          <span class="asset-fallback-file">${fileName}</span>
         `;
-        modalImgWrap.insertBefore(box, modalImgWrap.firstChild);
-      }
-    });
-
-    function openArtModal(el) {
-      const existingFb = modalImgWrap.querySelector(".asset-fallback");
-      if (existingFb) existingFb.remove();
-      delete modalImg.dataset.fallbackApplied;
-
-      modalCat.textContent = el.dataset.cat;
-      modalTitle.textContent = el.dataset.title;
-      modalDesc.textContent = el.dataset.desc;
-      modalWhatsapp.href = buildWaLink(`Olá Taciana! Tenho interesse na peça "${el.dataset.title}". Ela está disponível ou posso encomendar?`);
-      modalWhatsapp.target = "_blank";
-      modalWhatsapp.rel = "noopener noreferrer";
-
-      if (el.dataset.video) {
-        modalImg.style.display = "none";
-        modalVideo.style.display = "block";
-        modalVideo.poster = el.dataset.img || "";
-        modalVideo.dataset.srcPath = el.dataset.video;
-        modalVideo.src = el.dataset.video;
-        modalVideo.load();
-        modalVideo.play().catch(() => {});
-      } else {
-        modalVideo.pause();
-        modalVideo.removeAttribute("src");
-        modalVideo.style.display = "none";
-        modalImg.style.display = "block";
-        modalImg.dataset.label = el.dataset.title;
-        modalImg.src = el.dataset.img;
-        modalImg.alt = el.dataset.title;
+        parent.insertBefore(box, parent.firstChild);
       }
 
-      modal.classList.add("is-open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeArtModal() {
-      modal.classList.remove("is-open");
-      document.body.style.overflow = "";
-      if (modalVideo) {
-        modalVideo.pause();
-      }
-    }
-
-    document.querySelectorAll(".js-open-modal").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openArtModal(btn.closest(".acc-panel"));
+      document.querySelectorAll(".js-asset-img").forEach((img) => {
+        img.addEventListener("error", () => applyAssetFallback(img));
+        if (img.complete && img.naturalWidth === 0) applyAssetFallback(img);
       });
-    });
 
-    artCards.forEach(card => {
-      card.addEventListener("click", () => openArtModal(card));
-    });
+      // =====================================================
+      // 3. HERO: VÍDEO + RUNTIME SAMPLER + REVEAL_AT
+      // =====================================================
+      const heroVideo = document.getElementById("heroVideo");
+      const heroFallbackVisual = document.getElementById("heroFallbackVisual");
+      const replayBtn = document.getElementById("replayHeroBtn");
+      let hasRevealed = false;
+      let hasSampledBg = false;
+      let revealTimer = null;
 
-    // Cards da seção Peças Personalizadas (abrem o modal reproduzindo o vídeo)
-    document.querySelectorAll(".js-custom-modal").forEach(card => {
-      card.addEventListener("click", (e) => {
-        if (e.target.closest(".js-video-toggle")) return;
-        openArtModal(card);
-      });
-    });
-
-    // Controle Play/Pause + fallback elegante para TODOS os vídeos personalizados (personalizado1 e personalizado2)
-    document.querySelectorAll(".js-video-card-wrap").forEach(wrap => {
-      const videoEl = wrap.querySelector(".js-custom-video");
-      const toggleBtn = wrap.querySelector(".js-video-toggle");
-      const iconEl = wrap.querySelector(".js-video-icon");
-
-      function applyCardVideoFallback() {
-        if (wrap.querySelector(".asset-fallback")) return;
-        if (videoEl) videoEl.style.display = "none";
-        const box = document.createElement("div");
-        box.className = "asset-fallback";
-        box.innerHTML = `
-          <span class="asset-fallback-kicker">Vídeo Personalizado &bull; Ateliê</span>
-          <strong class="asset-fallback-title">${wrap.dataset.fallbackTitle || "Peça Personalizada"}</strong>
-          <span class="asset-fallback-file">${wrap.dataset.fallbackFile || "assets/video.mp4"}</span>
-        `;
-        wrap.insertBefore(box, wrap.firstChild);
+      function triggerHeroReveal() {
+        if (hasRevealed) return;
+        hasRevealed = true;
+        document.body.classList.add("hero-revealed");
       }
 
-      if (videoEl) {
-        const src = videoEl.querySelector("source");
-        if (src) src.addEventListener("error", applyCardVideoFallback);
-        videoEl.addEventListener("error", applyCardVideoFallback);
-        setTimeout(() => {
-          if (videoEl.readyState === 0) applyCardVideoFallback();
-        }, 1800);
+      function showHeroFallback() {
+        if (heroFallbackVisual) heroFallbackVisual.classList.add("is-visible");
+        triggerHeroReveal();
       }
 
-      if (toggleBtn && videoEl && iconEl) {
-        toggleBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          if (videoEl.paused) {
-            videoEl.play().catch(() => {});
-            iconEl.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
-          } else {
-            videoEl.pause();
-            iconEl.innerHTML = '<polygon points="6,4 20,12 6,20"/>';
+      function sampleVideoBackground() {
+        if (hasSampledBg || !heroVideo || heroVideo.videoWidth === 0) return;
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = 16;
+          canvas.height = 16;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          ctx.drawImage(heroVideo, 0, 0, 16, 16);
+          const [r, g, b] = ctx.getImageData(2, 2, 1, 1).data;
+          if (r + g + b > 120) {
+            document.documentElement.style.setProperty("--bg", `rgb(${r}, ${g}, ${b})`);
+            hasSampledBg = true;
           }
+        } catch (e) {
+          // Mantém #C2E9FF se canvas estiver bloqueado
+        }
+      }
+
+      if (heroVideo) {
+        const heroSource = heroVideo.querySelector("source");
+        if (heroSource) heroSource.addEventListener("error", showHeroFallback);
+        heroVideo.addEventListener("error", showHeroFallback);
+
+        heroVideo.addEventListener("timeupdate", () => {
+          if (heroVideo.currentTime > 0.15) sampleVideoBackground();
+          if (heroVideo.currentTime >= REVEAL_AT) triggerHeroReveal();
+        });
+
+        heroVideo.addEventListener("ended", triggerHeroReveal);
+
+        // Garantia absoluta: nunca travar interface se vídeo demorar ou não existir
+        revealTimer = setTimeout(() => {
+          if (heroVideo.readyState === 0) showHeroFallback();
+          triggerHeroReveal();
+        }, 2500);
+      } else {
+        showHeroFallback();
+      }
+
+      if (replayBtn && heroVideo) {
+        replayBtn.addEventListener("click", () => {
+          clearTimeout(revealTimer);
+          hasRevealed = false;
+          document.body.classList.remove("hero-revealed");
+          try {
+            heroVideo.currentTime = 0;
+            const playPromise = heroVideo.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+              playPromise.catch(() => triggerHeroReveal());
+            }
+          } catch (e) {
+            triggerHeroReveal();
+          }
+          revealTimer = setTimeout(triggerHeroReveal, 2500);
         });
       }
-    });
 
-    document.getElementById("modalClose").addEventListener("click", closeArtModal);
-    modal.addEventListener("click", (e) => { if (e.target === modal) closeArtModal(); });
-    window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeArtModal(); });
+      // =====================================================
+      // 4. NAVBAR, MENU MOBILE & ROLAGEM SUAVE NOS LINKS
+      // =====================================================
+      const siteHeader = document.getElementById("siteHeader");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const scrollProgress = document.getElementById("scrollProgress");
 
-    // =====================================================
-    // EFEITO 3D TILT + MAGNETIC + CURSOR HALO
-    // =====================================================
-    if (window.matchMedia("(hover: hover)").matches) {
-      const halo = document.getElementById("cursorHalo");
-      window.addEventListener("mousemove", (e) => {
-        halo.style.opacity = "1";
-        halo.style.left = `${e.clientX}px`;
-        halo.style.top = `${e.clientY}px`;
+      window.addEventListener("scroll", () => {
+        if (siteHeader) siteHeader.classList.toggle("scrolled", window.scrollY > 40);
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        if (scrollProgress) scrollProgress.style.width = `${pct}%`;
       }, { passive: true });
 
-      document.querySelectorAll("a, button, .acc-panel, .art-card").forEach(el => {
-        el.addEventListener("mouseenter", () => halo.classList.add("active"));
-        el.addEventListener("mouseleave", () => halo.classList.remove("active"));
-      });
-
-      document.querySelectorAll(".tilt-card").forEach(card => {
-        card.addEventListener("mousemove", (e) => {
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-          card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-6px)`;
+      if (mobileMenuBtn && siteHeader) {
+        mobileMenuBtn.addEventListener("click", () => {
+          siteHeader.classList.toggle("menu-open");
         });
-        card.addEventListener("mouseleave", () => {
-          card.style.transform = "";
-        });
-      });
-
-      document.querySelectorAll(".magnetic").forEach(btn => {
-        btn.addEventListener("mousemove", (e) => {
-          const r = btn.getBoundingClientRect();
-          const x = (e.clientX - r.left - r.width / 2) * 0.18;
-          const y = (e.clientY - r.top - r.height / 2) * 0.18;
-          btn.style.transform = `translate(${x}px, ${y}px)`;
-        });
-        btn.addEventListener("mouseleave", () => {
-          btn.style.transform = "";
-        });
-      });
-    }
-
-    // =====================================================
-    // LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER
-    // =====================================================
-    window.addEventListener("DOMContentLoaded", () => {
-      if (window.Lenis) {
-        const lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-        requestAnimationFrame(raf);
       }
 
-      if (window.gsap && window.ScrollTrigger) {
-        gsap.registerPlugin(ScrollTrigger);
+      document.querySelectorAll(".js-nav-link").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (!href || !href.startsWith("#")) return;
+          const target = document.querySelector(href);
+          if (!target) return;
 
-        gsap.utils.toArray(".gs-reveal").forEach(el => {
-          gsap.from(el, {
-            y: 44,
-            opacity: 0,
-            duration: 0.95,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 86%", once: true }
+          e.preventDefault();
+          if (siteHeader) siteHeader.classList.remove("menu-open");
+
+          document.querySelectorAll("#navMenu a").forEach((a) => {
+            a.classList.toggle("is-active", a.getAttribute("href") === href);
           });
-        });
 
-        gsap.utils.toArray(".gs-card").forEach((card, i) => {
-          gsap.from(card, {
-            y: 38,
-            opacity: 0,
-            scale: 0.96,
-            duration: 0.8,
-            delay: (i % 4) * 0.08,
-            ease: "power3.out",
-            scrollTrigger: { trigger: card, start: "top 88%", once: true }
+          if (lenisInstance) {
+            lenisInstance.scrollTo(target, { offset: -20 });
+          } else {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // =====================================================
+      // 5. ACORDEÃO HORIZONTAL INTERATIVO (SEÇÃO DESTAQUES)
+      // =====================================================
+      const accPanels = document.querySelectorAll("#accordionShowcase .acc-panel");
+      accPanels.forEach((panel) => {
+        panel.addEventListener("click", (e) => {
+          if (e.target.closest(".js-open-modal")) return;
+          accPanels.forEach((p) => p.classList.remove("is-active"));
+          panel.classList.add("is-active");
+        });
+      });
+
+      // =====================================================
+      // 6. FILTRO DA GALERIA COMPLETA (8 PEÇAS)
+      // =====================================================
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const artCards = document.querySelectorAll("#galleryGrid .art-card");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          const filter = btn.dataset.filter;
+
+          artCards.forEach((card) => {
+            const match = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("is-hidden", !match);
           });
-        });
 
-        gsap.utils.toArray(".parallax-slow").forEach(el => {
-          gsap.to(el, {
-            y: -28,
-            ease: "none",
-            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1.1 }
-          });
+          if (window.ScrollTrigger) {
+            window.ScrollTrigger.refresh();
+          }
         });
+      });
 
-        gsap.utils.toArray(".parallax-fast").forEach(el => {
-          gsap.to(el, {
-            y: -52,
-            ease: "none",
-            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1.1 }
-          });
+      // =====================================================
+      // 7. CONTROLE PLAY/PAUSE À PROVA DE FALHAS NOS 2 VÍDEOS
+      // =====================================================
+      const ICON_PAUSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+      const ICON_PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>';
+
+      const customVideos = [];
+
+      document.querySelectorAll(".video-media-box").forEach((box) => {
+        const video = box.querySelector("video.custom-video");
+        const toggleBtn = box.querySelector(".video-toggle-btn");
+        const badge = box.querySelector("[data-badge]");
+        const badgeText = box.querySelector(".video-badge-text");
+        const title = box.dataset.title || "Peça Personalizada";
+        const file = box.dataset.file || "assets/video.mp4";
+        let fallbackShown = false;
+
+        if (!video || !toggleBtn) return;
+        customVideos.push(video);
+
+        function syncVideoUI(isPlaying) {
+          if (isPlaying) {
+            toggleBtn.innerHTML = ICON_PAUSE;
+            toggleBtn.setAttribute("aria-label", "Pausar vídeo");
+            if (badge) badge.classList.remove("is-paused");
+            if (badgeText) badgeText.textContent = "Em reprodução";
+          } else {
+            toggleBtn.innerHTML = ICON_PLAY;
+            toggleBtn.setAttribute("aria-label", "Reproduzir vídeo");
+            if (badge) badge.classList.add("is-paused");
+            if (badgeText) badgeText.textContent = "Pausado";
+          }
+        }
+
+        function showCustomVideoFallback() {
+          if (fallbackShown) return;
+          fallbackShown = true;
+          video.style.opacity = "0";
+          if (!box.querySelector(".asset-fallback")) {
+            const fb = document.createElement("div");
+            fb.className = "asset-fallback";
+            fb.innerHTML = `
+              <span class="asset-fallback-kicker">Vídeo Personalizado &bull; Ateliê</span>
+              <strong class="asset-fallback-title">${title}</strong>
+              <span class="asset-fallback-file">${file}</span>
+            `;
+            box.insertBefore(fb, box.firstChild);
+          }
+          syncVideoUI(false);
+        }
+
+        const sourceEl = video.querySelector("source");
+        if (sourceEl) sourceEl.addEventListener("error", showCustomVideoFallback);
+        video.addEventListener("error", showCustomVideoFallback);
+
+        // Eventos nativos mantêm ícone e selo 100% sincronizados
+        video.addEventListener("play", () => syncVideoUI(true));
+        video.addEventListener("pause", () => syncVideoUI(false));
+        video.addEventListener("ended", () => syncVideoUI(false));
+
+        // Estado inicial
+        syncVideoUI(!video.paused && !video.ended);
+
+        // Fallback seguro caso o vídeo não exista na prévia
+        setTimeout(() => {
+          if (video.readyState === 0) showCustomVideoFallback();
+        }, 1800);
+
+        // Clique no botão Play/Pause (nunca abre o modal)
+        toggleBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          if (fallbackShown) {
+            // Na prévia sem arquivo MP4, alterna apenas o estado visual sem erro
+            const currentlyPaused = badge && badge.classList.contains("is-paused");
+            syncVideoUI(Boolean(currentlyPaused));
+            return;
+          }
+
+          if (video.paused || video.ended) {
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.then === "function") {
+              playPromise.then(() => syncVideoUI(true)).catch(() => syncVideoUI(false));
+            } else {
+              syncVideoUI(true);
+            }
+          } else {
+            video.pause();
+            syncVideoUI(false);
+          }
         });
+      });
 
-        const stepsFill = document.getElementById("stepsProgressFill");
-        if (stepsFill) {
-          gsap.to(stepsFill, {
-            width: "100%",
-            ease: "none",
-            scrollTrigger: { trigger: "#stepsWrap", start: "top 75%", end: "bottom 55%", scrub: 0.8 }
+      // =====================================================
+      // 8. MODAL LIGHTBOX UNIFICADO (FOTO + VÍDEO)
+      // =====================================================
+      const modal = document.getElementById("artModal");
+      const modalImgWrap = document.getElementById("modalImgWrap");
+      const modalImg = document.getElementById("modalImg");
+      const modalVideo = document.getElementById("modalVideo");
+      const modalCat = document.getElementById("modalCat");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalWhatsapp = document.getElementById("modalWhatsapp");
+      const modalClose = document.getElementById("modalClose");
+
+      modalImg.addEventListener("error", () => applyAssetFallback(modalImg));
+      modalVideo.addEventListener("error", () => {
+        modalVideo.style.display = "none";
+        modalImg.style.display = "block";
+        applyAssetFallback(modalImg);
+      });
+
+      function openArtModal(el) {
+        if (!el) return;
+        const existingFb = modalImgWrap.querySelector(".asset-fallback");
+        if (existingFb) existingFb.remove();
+        delete modalImg.dataset.fallbackApplied;
+        modalImg.style.opacity = "1";
+
+        const title = el.dataset.title || "Peça Autoral";
+        const cat = el.dataset.cat || "Ateliê Taciana Ottoni";
+        const desc = el.dataset.desc || "";
+        const imgSrc = el.dataset.img || "";
+        const videoSrc = el.dataset.video || "";
+
+        modalImg.dataset.label = title;
+        modalImg.src = imgSrc;
+        modalImg.alt = title;
+
+        if (videoSrc) {
+          // Pausa vídeos dos cards enquanto o modal estiver aberto
+          customVideos.forEach((v) => { try { v.pause(); } catch (e) {} });
+          modalImg.style.display = "none";
+          modalVideo.style.display = "block";
+          modalVideo.poster = imgSrc;
+          modalVideo.src = videoSrc;
+          modalVideo.load();
+          const p = modalVideo.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        } else {
+          modalVideo.pause();
+          modalVideo.removeAttribute("src");
+          modalVideo.load();
+          modalVideo.style.display = "none";
+          modalImg.style.display = "block";
+        }
+
+        modalCat.textContent = cat;
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        modalWhatsapp.href = buildWaLink(`Olá Taciana! Tenho interesse na peça "${title}". Ela está disponível ou posso encomendar?`);
+        modalWhatsapp.target = "_blank";
+        modalWhatsapp.rel = "noopener noreferrer";
+
+        modal.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        if (lenisInstance) lenisInstance.stop();
+      }
+
+      function closeArtModal() {
+        modal.classList.remove("is-open");
+        document.body.style.overflow = "";
+        modalVideo.pause();
+        modalVideo.removeAttribute("src");
+        modalVideo.load();
+        if (lenisInstance) lenisInstance.start();
+      }
+
+      // Botões '+' do Acordeão
+      document.querySelectorAll(".js-open-modal").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openArtModal(btn.closest(".acc-panel"));
+        });
+      });
+
+      // Cards da Galeria
+      artCards.forEach((card) => {
+        card.addEventListener("click", () => openArtModal(card));
+      });
+
+      // Botões "Ver detalhes" dos cards de Peças Personalizadas
+      document.querySelectorAll(".js-open-custom-modal").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openArtModal(btn.closest(".custom-photo-card"));
+        });
+      });
+
+      if (modalClose) modalClose.addEventListener("click", closeArtModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeArtModal();
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) closeArtModal();
+      });
+
+      // =====================================================
+      // 9. CURSOR HALO SUAVE (DESKTOP)
+      // =====================================================
+      if (window.matchMedia("(hover: hover)").matches) {
+        const halo = document.getElementById("cursorHalo");
+        if (halo) {
+          window.addEventListener("mousemove", (e) => {
+            halo.style.opacity = "1";
+            halo.style.left = `${e.clientX}px`;
+            halo.style.top = `${e.clientY}px`;
+          }, { passive: true });
+
+          document.querySelectorAll("a, button, .acc-panel, .art-card").forEach((el) => {
+            el.addEventListener("mouseenter", () => halo.classList.add("active"));
+            el.addEventListener("mouseleave", () => halo.classList.remove("active"));
           });
         }
       }
-    });
+
+      // =====================================================
+      // 10. LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER SEGUROS
+      // =====================================================
+      window.addEventListener("load", () => {
+        try {
+          if (window.Lenis) {
+            lenisInstance = new Lenis({
+              duration: 1.1,
+              easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+              smoothWheel: true
+            });
+            function raf(time) {
+              lenisInstance.raf(time);
+              requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+          }
+
+          if (window.gsap && window.ScrollTrigger) {
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.utils.toArray(".gs-reveal").forEach((el) => {
+              gsap.fromTo(
+                el,
+                { y: 32, opacity: 0.01 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.85,
+                  ease: "power3.out",
+                  clearProps: "transform,opacity",
+                  scrollTrigger: { trigger: el, start: "top 90%", once: true }
+                }
+              );
+            });
+
+            gsap.utils.toArray(".gs-card").forEach((card, i) => {
+              gsap.fromTo(
+                card,
+                { y: 28, opacity: 0.01 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.75,
+                  delay: (i % 4) * 0.06,
+                  ease: "power3.out",
+                  clearProps: "transform,opacity",
+                  scrollTrigger: { trigger: card, start: "top 92%", once: true }
+                }
+              );
+            });
+
+            const stepsFill = document.getElementById("stepsProgressFill");
+            if (stepsFill) {
+              gsap.to(stepsFill, {
+                width: "100%",
+                ease: "none",
+                scrollTrigger: { trigger: "#stepsWrap", start: "top 78%", end: "bottom 58%", scrub: 0.8 }
+              });
+            }
+
+            ScrollTrigger.refresh();
+          }
+        } catch (err) {
+          // Falha silenciosa em CDN nunca trava a página
+        }
+      });
+    })();
   </script>
 </body>
 </html>
