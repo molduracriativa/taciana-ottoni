@@ -1774,12 +1774,14 @@
       min-height: 360px;
     }
 
-    .modal-img-wrap img {
+    .modal-img-wrap img,
+    .modal-img-wrap video {
       position: relative;
       z-index: 1;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .modal-info {
@@ -2484,40 +2486,50 @@
           <!-- Card 1: Vídeo Taças em Tinta Lustre -->
           <article class="custom-photo-card parallax-slow js-custom-modal"
                    data-title="Taças em Tinta Lustre"
-                   data-cat="Personalizado • Ouro & Iniciais"
+                   data-cat="Personalizado • Ouro & Libélulas"
                    data-img="assets/personalizado1.webp"
                    data-video="assets/personalizado1.mp4"
                    data-desc="Taças pintadas à mão com tinta lustre — uma tinta especial que contém ouro na fórmula e proporciona brilho único. Finalizadas com iniciais personalizadas e libélulas em ouro para vidro.">
-            <div class="custom-photo-media" id="customVideoWrap">
+            <div class="custom-photo-media js-video-card-wrap" data-fallback-title="Taças em Tinta Lustre" data-fallback-file="assets/personalizado1.mp4">
               <span class="video-badge-glass">
                 <span class="video-badge-dot"></span>
                 Vídeo &bull; Em movimento
               </span>
-              <video id="customVideo1" class="custom-media" autoplay muted loop playsinline poster="assets/personalizado1.webp">
+              <video class="custom-media js-custom-video" autoplay muted loop playsinline poster="assets/personalizado1.webp">
                 <source src="assets/personalizado1.mp4" type="video/mp4" />
               </video>
-              <button type="button" class="video-ctrl-btn" id="customVideoToggle" aria-label="Pausar ou reproduzir vídeo">
-                <svg id="customVideoIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <button type="button" class="video-ctrl-btn js-video-toggle" aria-label="Pausar ou reproduzir vídeo das Taças em Tinta Lustre">
+                <svg class="js-video-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
               </button>
             </div>
             <div class="custom-photo-cap">
               Taças em Tinta Lustre
-              <span>Ouro &amp; Iniciais</span>
+              <span>Ouro &amp; Libélulas</span>
             </div>
           </article>
 
-          <!-- Card 2: Menina Flor Aquarelada -->
+          <!-- Card 2: Vídeo Menina Flor Aquarelada -->
           <article class="custom-photo-card offset parallax-fast js-custom-modal"
                    data-title="Menina Flor Aquarelada"
-                   data-cat="Personalizado • Aquarela & Strass"
-                   data-img="assets/personalizado2.mp4" type="video/mp4" />
-                   data-desc="Menina Flor Aquarelada pintada à mão especialmente para decorar o quarto de bebê, personalizada com o nome da criança e adornada com delicados strass Swarovski.">
-            <div class="custom-photo-media">
-              <img class="js-asset-img" src="assets/personalizado2.webp" data-label="Menina Flor Aquarelada" alt="Menina Flor Aquarelada — Quadro infantil em aquarela com nome e strass Swarovski" loading="lazy" />
+                   data-cat="Personalizado • Aquarela & Strass Swarovski"
+                   data-img="assets/personalizado2.webp"
+                   data-video="assets/personalizado2.mp4"
+                   data-desc="Menina Flor Aquarelada pintada à mão sob encomenda para decorar quarto infantil (ex.: Isis), personalizada com o nome da criança e delicadamente adornada com strass Swarovski.">
+            <div class="custom-photo-media js-video-card-wrap" data-fallback-title="Menina Flor Aquarelada" data-fallback-file="assets/personalizado2.mp4">
+              <span class="video-badge-glass">
+                <span class="video-badge-dot"></span>
+                Vídeo &bull; Em movimento
+              </span>
+              <video class="custom-media js-custom-video" autoplay muted loop playsinline poster="assets/personalizado2.webp">
+                <source src="assets/personalizado2.mp4" type="video/mp4" />
+              </video>
+              <button type="button" class="video-ctrl-btn js-video-toggle" aria-label="Pausar ou reproduzir vídeo da Menina Flor Aquarelada">
+                <svg class="js-video-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              </button>
             </div>
             <div class="custom-photo-cap">
               Menina Flor Aquarelada
-              <span>Aquarela &amp; Strass</span>
+              <span>Aquarela &amp; Strass Swarovski</span>
             </div>
           </article>
         </div>
@@ -2724,13 +2736,14 @@
   </footer>
 
   <!-- =========================================
-       MODAL LIGHTBOX DAS PEÇAS
+       MODAL LIGHTBOX DAS PEÇAS (IMAGEM E VÍDEO)
   ========================================= -->
   <div class="modal-overlay" id="artModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <button type="button" class="modal-close" id="modalClose" aria-label="Fechar">&times;</button>
       <div class="modal-img-wrap" id="modalImgWrap">
         <img id="modalImg" src="" alt="" />
+        <video id="modalVideo" autoplay muted loop playsinline controls style="display:none;"></video>
       </div>
       <div class="modal-info">
         <div>
@@ -2755,217 +2768,36 @@
   ========================================= -->
   <script>
     // =====================================================
-    // CONFIGURAÇÕES PRINCIPAIS
-    // =====================================================
-    const REVEAL_AT = 2.0;                  // Segundo exato em que o beija-flor pousa no galho
-    const WHATSAPP_NUMBER = "5533988231325"; // WhatsApp oficial da Taciana Ottoni
-
-    document.getElementById("yearNow").textContent = new Date().getFullYear();
-
-    // Monta links de WhatsApp dinamicamente
-    function buildWaLink(message) {
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    }
-    document.querySelectorAll(".js-whatsapp").forEach(el => {
-      el.href = buildWaLink(el.dataset.msg || "Olá Taciana! Gostaria de saber mais sobre suas peças.");
-      el.target = "_blank";
-      el.rel = "noopener noreferrer";
-    });
-
-    // =====================================================
-    // FALLBACK ELEGANTE PARA IMAGENS LOCAIS NA PRÉVIA
-    // Mantém os caminhos exatos assets/*.webp para o GitHub
-    // =====================================================
-    function applyAssetFallback(imgEl) {
-      if (!imgEl || imgEl.dataset.fallbackApplied) return;
-      imgEl.dataset.fallbackApplied = "true";
-      imgEl.style.display = "none";
-
-      const parent = imgEl.parentElement;
-      if (!parent) return;
-      const existing = parent.querySelector(".asset-fallback");
-      if (existing) existing.remove();
-
-      const label = imgEl.dataset.label || imgEl.alt || "Peça Autoral";
-      const filePath = imgEl.getAttribute("src") || "assets/imagem.webp";
-
-      const box = document.createElement("div");
-      box.className = "asset-fallback";
-      box.innerHTML = `
-        <span class="asset-fallback-kicker">Taciana Ottoni &bull; Ateliê</span>
-        <strong class="asset-fallback-title">${label}</strong>
-        <span class="asset-fallback-file">${filePath}</span>
-      `;
-      parent.insertBefore(box, parent.firstChild);
-    }
-
-    document.querySelectorAll(".js-asset-img").forEach(img => {
-      img.addEventListener("error", () => applyAssetFallback(img));
-      if (img.complete && img.naturalWidth === 0) applyAssetFallback(img);
-    });
-
-    // =====================================================
-    // HERO: VIDEO + RUNTIME COLOR SAMPLER + REVEAL_AT
-    // =====================================================
-    const heroVideo = document.getElementById("heroVideo");
-    const heroFallback = document.getElementById("heroFallbackVisual");
-    const replayBtn = document.getElementById("replayHeroBtn");
-    let hasRevealed = false;
-    let hasSampledBg = false;
-
-    function triggerHeroReveal() {
-      if (hasRevealed) return;
-      hasRevealed = true;
-      document.body.classList.add("hero-revealed");
-    }
-
-    function showHeroFallback() {
-      if (heroFallback) heroFallback.classList.add("is-visible");
-      if (heroVideo) heroVideo.style.display = "none";
-    }
-
-    // Amostrador de cor em tempo real: iguala --bg ao pixel do vídeo
-    function sampleVideoBackground() {
-      if (hasSampledBg || !heroVideo || heroVideo.videoWidth === 0) return;
-      try {
-        const canvas = document.createElement("canvas");
-        canvas.width = 16;
-        canvas.height = 16;
-        const ctx = canvas.getContext("2d", { willReadFrequently: true });
-        ctx.drawImage(heroVideo, 0, 0, 16, 16);
-        const [r, g, b] = ctx.getImageData(2, 2, 1, 1).data;
-        if (r + g + b > 120) {
-          document.documentElement.style.setProperty("--bg", `rgb(${r}, ${g}, ${b})`);
-          hasSampledBg = true;
-        }
-      } catch (e) {
-        // Mantém #C2E9FF quando aberto em file:// ou sandbox restrito
-      }
-    }
-
-    if (heroVideo) {
-      const sourceEl = heroVideo.querySelector("source");
-      if (sourceEl) {
-        sourceEl.addEventListener("error", () => {
-          showHeroFallback();
-          setTimeout(triggerHeroReveal, 900);
-        });
-      }
-      heroVideo.addEventListener("error", () => {
-        showHeroFallback();
-        setTimeout(triggerHeroReveal, 900);
-      });
-      heroVideo.addEventListener("timeupdate", () => {
-        if (heroVideo.currentTime > 0.15) sampleVideoBackground();
-        if (heroVideo.currentTime >= REVEAL_AT) triggerHeroReveal();
-      });
-      heroVideo.addEventListener("ended", triggerHeroReveal);
-
-      // Garantia de revelação no tempo exato mesmo na prévia sem o MP4
-      setTimeout(() => {
-        if (heroVideo.readyState === 0) showHeroFallback();
-        triggerHeroReveal();
-      }, (REVEAL_AT + 0.4) * 1000);
-    } else {
-      showHeroFallback();
-      triggerHeroReveal();
-    }
-
-    if (replayBtn) {
-      replayBtn.addEventListener("click", () => {
-        hasRevealed = false;
-        document.body.classList.remove("hero-revealed");
-        if (heroVideo && heroVideo.readyState > 0) {
-          heroVideo.currentTime = 0;
-          heroVideo.play().catch(() => triggerHeroReveal());
-          setTimeout(triggerHeroReveal, (REVEAL_AT + 0.6) * 1000);
-        } else {
-          setTimeout(triggerHeroReveal, 900);
-        }
-      });
-    }
-
-    // =====================================================
-    // NAVBAR SCROLL + MENU MOBILE
-    // =====================================================
-    const siteHeader = document.getElementById("siteHeader");
-    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-
-    window.addEventListener("scroll", () => {
-      siteHeader.classList.toggle("scrolled", window.scrollY > 40);
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      document.getElementById("scrollProgress").style.width = `${pct}%`;
-    }, { passive: true });
-
-    mobileMenuBtn.addEventListener("click", () => {
-      siteHeader.classList.toggle("menu-open");
-    });
-
-    document.querySelectorAll("#navMenu a").forEach(link => {
-      link.addEventListener("click", () => {
-        siteHeader.classList.remove("menu-open");
-        document.querySelectorAll("#navMenu a").forEach(a => a.classList.remove("is-active"));
-        link.classList.add("is-active");
-      });
-    });
-
-    // =====================================================
-    // ACORDEÃO HORIZONTAL INTERATIVO (SEÇÃO DESTAQUES)
-    // =====================================================
-    const accPanels = document.querySelectorAll("#accordionShowcase .acc-panel");
-    accPanels.forEach(panel => {
-      panel.addEventListener("click", (e) => {
-        if (e.target.closest(".js-open-modal")) return;
-        accPanels.forEach(p => p.classList.remove("is-active"));
-        panel.classList.add("is-active");
-      });
-    });
-
-    // =====================================================
-    // FILTRO DA GALERIA COMPLETA (8 PEÇAS)
-    // =====================================================
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const artCards = document.querySelectorAll("#galleryGrid .art-card");
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        const filter = btn.dataset.filter;
-
-        artCards.forEach(card => {
-          const match = filter === "all" || card.dataset.category === filter;
-          card.classList.toggle("is-hidden", !match);
-          if (match && window.gsap) {
-            gsap.fromTo(card, { opacity: 0, y: 20, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" });
-          }
-        });
-      });
-    });
-
-    // =====================================================
-    // MODAL LIGHTBOX DAS PEÇAS
+    // MODAL LIGHTBOX UNIFICADO (IMAGEM E VÍDEO)
     // =====================================================
     const modal = document.getElementById("artModal");
     const modalImgWrap = document.getElementById("modalImgWrap");
     const modalImg = document.getElementById("modalImg");
+    const modalVideo = document.getElementById("modalVideo");
     const modalCat = document.getElementById("modalCat");
     const modalTitle = document.getElementById("modalTitle");
     const modalDesc = document.getElementById("modalDesc");
     const modalWhatsapp = document.getElementById("modalWhatsapp");
 
     modalImg.addEventListener("error", () => applyAssetFallback(modalImg));
+    modalVideo.addEventListener("error", () => {
+      modalVideo.style.display = "none";
+      if (!modalImgWrap.querySelector(".asset-fallback")) {
+        const box = document.createElement("div");
+        box.className = "asset-fallback";
+        box.innerHTML = `
+          <span class="asset-fallback-kicker">Vídeo Personalizado &bull; Ateliê</span>
+          <strong class="asset-fallback-title">${modalTitle.textContent}</strong>
+          <span class="asset-fallback-file">${modalVideo.dataset.srcPath || "assets/video.mp4"}</span>
+        `;
+        modalImgWrap.insertBefore(box, modalImgWrap.firstChild);
+      }
+    });
 
     function openArtModal(el) {
       const existingFb = modalImgWrap.querySelector(".asset-fallback");
       if (existingFb) existingFb.remove();
       delete modalImg.dataset.fallbackApplied;
-      modalImg.style.display = "block";
-      modalImg.dataset.label = el.dataset.title;
-      modalImg.src = el.dataset.img;
-      modalImg.alt = el.dataset.title;
 
       modalCat.textContent = el.dataset.cat;
       modalTitle.textContent = el.dataset.title;
@@ -2973,6 +2805,25 @@
       modalWhatsapp.href = buildWaLink(`Olá Taciana! Tenho interesse na peça "${el.dataset.title}". Ela está disponível ou posso encomendar?`);
       modalWhatsapp.target = "_blank";
       modalWhatsapp.rel = "noopener noreferrer";
+
+      if (el.dataset.video) {
+        modalImg.style.display = "none";
+        modalVideo.style.display = "block";
+        modalVideo.poster = el.dataset.img || "";
+        modalVideo.dataset.srcPath = el.dataset.video;
+        modalVideo.src = el.dataset.video;
+        modalVideo.load();
+        modalVideo.play().catch(() => {});
+      } else {
+        modalVideo.pause();
+        modalVideo.removeAttribute("src");
+        modalVideo.style.display = "none";
+        modalImg.style.display = "block";
+        modalImg.dataset.label = el.dataset.title;
+        modalImg.src = el.dataset.img;
+        modalImg.alt = el.dataset.title;
+      }
+
       modal.classList.add("is-open");
       document.body.style.overflow = "hidden";
     }
@@ -2980,6 +2831,9 @@
     function closeArtModal() {
       modal.classList.remove("is-open");
       document.body.style.overflow = "";
+      if (modalVideo) {
+        modalVideo.pause();
+      }
     }
 
     document.querySelectorAll(".js-open-modal").forEach(btn => {
@@ -2993,54 +2847,55 @@
       card.addEventListener("click", () => openArtModal(card));
     });
 
-    // Cards da seção Peças Personalizadas (abrem o modal de detalhes)
+    // Cards da seção Peças Personalizadas (abrem o modal reproduzindo o vídeo)
     document.querySelectorAll(".js-custom-modal").forEach(card => {
       card.addEventListener("click", (e) => {
-        if (e.target.closest("#customVideoToggle")) return;
+        if (e.target.closest(".js-video-toggle")) return;
         openArtModal(card);
       });
     });
 
-    // Controle Play/Pause + fallback elegante para o vídeo de Taças em Tinta Lustre
-    const customVideo1 = document.getElementById("customVideo1");
-    const customVideoWrap = document.getElementById("customVideoWrap");
-    const customVideoToggle = document.getElementById("customVideoToggle");
-    const customVideoIcon = document.getElementById("customVideoIcon");
+    // Controle Play/Pause + fallback elegante para TODOS os vídeos personalizados (personalizado1 e personalizado2)
+    document.querySelectorAll(".js-video-card-wrap").forEach(wrap => {
+      const videoEl = wrap.querySelector(".js-custom-video");
+      const toggleBtn = wrap.querySelector(".js-video-toggle");
+      const iconEl = wrap.querySelector(".js-video-icon");
 
-    function applyCustomVideoFallback() {
-      if (!customVideoWrap || customVideoWrap.querySelector(".asset-fallback")) return;
-      if (customVideo1) customVideo1.style.display = "none";
-      const box = document.createElement("div");
-      box.className = "asset-fallback";
-      box.innerHTML = `
-        <span class="asset-fallback-kicker">Vídeo Personalizado &bull; Ateliê</span>
-        <strong class="asset-fallback-title">Taças em Tinta Lustre</strong>
-        <span class="asset-fallback-file">assets/personalizado1.mp4</span>
-      `;
-      customVideoWrap.insertBefore(box, customVideoWrap.firstChild);
-    }
+      function applyCardVideoFallback() {
+        if (wrap.querySelector(".asset-fallback")) return;
+        if (videoEl) videoEl.style.display = "none";
+        const box = document.createElement("div");
+        box.className = "asset-fallback";
+        box.innerHTML = `
+          <span class="asset-fallback-kicker">Vídeo Personalizado &bull; Ateliê</span>
+          <strong class="asset-fallback-title">${wrap.dataset.fallbackTitle || "Peça Personalizada"}</strong>
+          <span class="asset-fallback-file">${wrap.dataset.fallbackFile || "assets/video.mp4"}</span>
+        `;
+        wrap.insertBefore(box, wrap.firstChild);
+      }
 
-    if (customVideo1) {
-      const src = customVideo1.querySelector("source");
-      if (src) src.addEventListener("error", applyCustomVideoFallback);
-      customVideo1.addEventListener("error", applyCustomVideoFallback);
-      setTimeout(() => {
-        if (customVideo1.readyState === 0) applyCustomVideoFallback();
-      }, 1800);
-    }
+      if (videoEl) {
+        const src = videoEl.querySelector("source");
+        if (src) src.addEventListener("error", applyCardVideoFallback);
+        videoEl.addEventListener("error", applyCardVideoFallback);
+        setTimeout(() => {
+          if (videoEl.readyState === 0) applyCardVideoFallback();
+        }, 1800);
+      }
 
-    if (customVideoToggle && customVideo1 && customVideoIcon) {
-      customVideoToggle.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (customVideo1.paused) {
-          customVideo1.play().catch(() => {});
-          customVideoIcon.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
-        } else {
-          customVideo1.pause();
-          customVideoIcon.innerHTML = '<polygon points="6,4 20,12 6,20"/>';
-        }
-      });
-    }
+      if (toggleBtn && videoEl && iconEl) {
+        toggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (videoEl.paused) {
+            videoEl.play().catch(() => {});
+            iconEl.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+          } else {
+            videoEl.pause();
+            iconEl.innerHTML = '<polygon points="6,4 20,12 6,20"/>';
+          }
+        });
+      }
+    });
 
     document.getElementById("modalClose").addEventListener("click", closeArtModal);
     modal.addEventListener("click", (e) => { if (e.target === modal) closeArtModal(); });
