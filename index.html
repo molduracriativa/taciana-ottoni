@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taciana Ottoni — Porcelanas Pintadas à Mão, Bordado 3D &amp; Telas</title>
+  <meta name="description" content="Arte em porcelana pintada à mão, bordado 3D em renda e telas autorais por Taciana Ottoni, em Mucuri, Teófilo Otoni - MG. Somente com horário marcado e atendimento online." />
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dtshawz5x/image/upload/v1797722179/favicon_qfbnes.png" />
+
+  <!-- Tipografia Editorial & Moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger + Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <style>
+    :root {
+      /* Paleta Oficial Taciana Ottoni */
+      --bg: #C2E9FF;
+      --surface: #F3FAFE;
+      --surface-card: #FFFFFF;
+      --teal: #62B6CB;
+      --teal-deep: #3E8E9E;
+      --sage: #A8D19A;
+      --sage-deep: #6FA265;
+      --muted: #7C878B;
+      --ink: #25343A;
+      --ink-soft: #43555C;
+      --brand-gradient: linear-gradient(135deg, #62B6CB 0%, #A8D19A 100%);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 20px 50px rgba(37, 52, 58, 0.08);
+      --shadow-float: 0 28px 64px rgba(37, 52, 58, 0.14);
+      --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--surface);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* =========================================
+       BARRA DE PROGRESSO DE ROLAGEM + CURSOR
+    ========================================= */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--brand-gradient);
+      z-index: 9999;
+      box-shadow: 0 0 12px rgba(98, 182, 203, 0.7);
+      pointer-events: none;
+    }
+
+    .cursor-halo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(98, 182, 203, 0.55);
+      background: rgba(194, 233, 255, 0.12);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.25s var(--ease-expo), background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+      opacity: 0;
+      mix-blend-mode: multiply;
+    }
+
+    .cursor-halo.active {
+      transform: translate(-50%, -50%) scale(1.75);
+      background: rgba(168, 209, 154, 0.22);
+      border-color: var(--teal-deep);
+    }
+
+    @media (hover: none) {
+      .cursor-halo { display: none; }
+    }
+
+    /* =========================================
+       PLACEHOLDER ELEGANTE PARA PRÉVIA (FALLBACK)
+    ========================================= */
+    .asset-fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(145deg, #D5F0FF 0%, #E7F7F2 55%, #DCEFD8 100%);
+      color: var(--ink);
+      z-index: 0;
+    }
+
+    .asset-fallback::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .asset-fallback-kicker {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--teal-deep);
+      margin-bottom: 6px;
+    }
+
+    .asset-fallback-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.2rem, 2vw, 1.7rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 8px;
+      max-width: 280px;
+    }
+
+    .asset-fallback-file {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.7);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(98, 182, 203, 0.25);
+    }
+
+    /* =========================================
+       NAVBAR FLUTUANTE ESTILO PILL
+    ========================================= */
+    .site-header {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-28px);
+      width: min(1240px, calc(100% - 32px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 14px 10px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 14px 40px rgba(37, 52, 58, 0.08);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo), background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .hero-revealed .site-header {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 18px 46px rgba(37, 52, 58, 0.11);
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-link img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(37, 52, 58, 0.05);
+    }
+
+    .nav-pill-group a {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: all 0.3s var(--ease-expo);
+      white-space: nowrap;
+    }
+
+    .nav-pill-group a:hover,
+    .nav-pill-group a.is-active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 6px 16px rgba(37, 52, 58, 0.08);
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.3s var(--ease-expo), background 0.3s ease, box-shadow 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .btn-header:hover {
+      background: var(--teal-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(62, 142, 158, 0.28);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(37, 52, 58, 0.06);
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    /* =========================================
+       HERO CINEMATOGRÁFICO LIMPO (SEM NOME ATRÁS)
+    ========================================= */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      width: 100%;
+      background-color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      isolation: isolate;
+      transition: background-color 0.6s ease;
+    }
+
+    /* Orbes sutis de atmosfera */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.48;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-orb-1 {
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, rgba(168, 209, 154, 0.55), transparent 70%);
+      top: -80px;
+      right: -60px;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .hero-orb-2 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.72), transparent 70%);
+      bottom: -100px;
+      left: -60px;
+      animation: floatOrb 15s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, -24px) scale(1.08); }
+    }
+
+    /* Camada do Vídeo com mix-blend-mode: multiply */
+    .hero-video-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      mix-blend-mode: multiply;
+      filter: contrast(1.04) saturate(1.08);
+    }
+
+    /* Fallback elegante caso o vídeo local não esteja presente na prévia */
+    .hero-fallback-visual {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-fallback-visual.is-visible {
+      display: flex;
+    }
+
+    .hero-svg-bird {
+      width: min(360px, 68vw);
+      height: auto;
+      opacity: 0.92;
+      animation: hoverBird 4.6s ease-in-out infinite;
+      filter: drop-shadow(0 18px 34px rgba(62, 142, 158, 0.18));
+    }
+
+    @keyframes hoverBird {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    /* Interface do Hero que entra em REVEAL_AT (2.0s) */
+    .hero-ui {
+      position: relative;
+      z-index: 4;
+      width: min(1260px, calc(100% - 40px));
+      min-height: 100svh;
+      padding: 120px 0 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(160px, 0.7fr) minmax(0, 0.85fr);
+      align-items: end;
+      gap: 24px;
+      pointer-events: none;
+    }
+
+    .hero-left,
+    .hero-right {
+      pointer-events: auto;
+    }
+
+    .hero-reveal-item {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.95s var(--ease-expo), transform 0.95s var(--ease-expo);
+    }
+
+    .hero-revealed .hero-reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-revealed .delay-1 { transition-delay: 0.05s; }
+    .hero-revealed .delay-2 { transition-delay: 0.16s; }
+    .hero-revealed .delay-3 { transition-delay: 0.28s; }
+    .hero-revealed .delay-4 { transition-delay: 0.38s; }
+    .hero-revealed .delay-5 { transition-delay: 0.5s; }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal-deep);
+      margin-bottom: 18px;
+    }
+
+    .hero-kicker .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage-deep);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.45; }
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.5rem, 4.5vw, 4.35rem);
+      font-weight: 600;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 16px;
+      text-shadow: 0 2px 24px rgba(194, 233, 255, 0.75);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--teal-deep);
+    }
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--ink);
+      max-width: 470px;
+      margin-bottom: 14px;
+      padding-left: 14px;
+      border-left: 2.5px solid var(--teal);
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      max-width: 460px;
+      margin-bottom: 26px;
+      background: rgba(243, 250, 254, 0.62);
+      backdrop-filter: blur(10px);
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 16px 32px rgba(37, 52, 58, 0.18);
+      transition: transform 0.35s var(--ease-expo), background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-deep);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(62, 142, 158, 0.32);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.35s var(--ease-expo), background 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #FFFFFF;
+      transform: translateY(-3px);
+    }
+
+    /* Cards flutuantes à direita do Hero */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-end;
+    }
+
+    .hero-glass-card {
+      width: 100%;
+      max-width: 305px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 18px 42px rgba(37, 52, 58, 0.08);
+      transition: transform 0.4s var(--ease-expo), box-shadow 0.4s ease;
+    }
+
+    .hero-glass-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 52px rgba(37, 52, 58, 0.13);
+    }
+
+    .card-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .card-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(98, 182, 203, 0.16);
+      color: var(--teal-deep);
+    }
+
+    .card-pill.sage {
+      background: rgba(168, 209, 154, 0.25);
+      color: #46733D;
+    }
+
+    .hero-glass-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .hero-glass-card p {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    /* Botão discreto para repetir o voo + indicador de scroll */
+    .hero-bottom-bar {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      transition: all 0.3s ease;
+    }
+
+    .replay-btn:hover {
+      background: #FFFFFF;
+      color: var(--teal-deep);
+      transform: translateY(-2px);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .scroll-cue-line {
+      width: 28px;
+      height: 1.5px;
+      background: var(--teal-deep);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-cue-line::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #FFFFFF;
+      animation: slideCue 1.8s ease-in-out infinite;
+    }
+
+    @keyframes slideCue {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* =========================================
+       FAIXA MARQUEE CINEMATOGRÁFICA
+    ========================================= */
+    .marquee-band {
+      background: var(--ink);
+      color: #EBF7FD;
+      padding: 16px 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 6;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 36px;
+      animation: marqueeRun 28s linear infinite;
+    }
+
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 36px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .marquee-star {
+      color: var(--sage);
+      font-size: 1rem;
+    }
+
+    @keyframes marqueeRun {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* =========================================
+       ESTRUTURA COMUM DE SEÇÕES
+    ========================================= */
+    section.content-section {
+      padding: clamp(72px, 9vw, 124px) 0;
+      position: relative;
+    }
+
+    .container {
+      width: min(1240px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal-deep);
+      margin-bottom: 10px;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--brand-gradient);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      max-width: 680px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--teal-deep);
+    }
+
+    .section-subtitle {
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+      max-width: 420px;
+    }
+
+    /* =========================================
+       SEÇÃO 1 — OBRAS EM DESTAQUE (ACORDEÃO)
+    ========================================= */
+    .showcase-section {
+      background: linear-gradient(180deg, #E8F6FE 0%, var(--surface) 100%);
+    }
+
+    .accordion-stage {
+      display: flex;
+      gap: 14px;
+      height: clamp(460px, 64vh, 590px);
+      width: 100%;
+    }
+
+    .acc-panel {
+      position: relative;
+      flex: 0.68;
+      min-width: 68px;
+      border-radius: 26px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: flex 0.78s var(--ease-expo), transform 0.45s var(--ease-expo), box-shadow 0.45s ease;
+      box-shadow: 0 18px 40px rgba(37, 52, 58, 0.1);
+      background: var(--ink);
+      isolation: isolate;
+    }
+
+    .acc-panel:not(.is-active):hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(37, 52, 58, 0.16);
+    }
+
+    .acc-panel.is-active {
+      flex: 5.4;
+      cursor: default;
+      box-shadow: 0 28px 66px rgba(37, 52, 58, 0.16);
+    }
+
+    .acc-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.1s var(--ease-expo), filter 0.6s ease, opacity 0.6s ease;
+      transform: scale(1.12);
+      filter: brightness(0.62) saturate(0.85);
+      z-index: 0;
+    }
+
+    .acc-panel.is-active .acc-bg {
+      transform: scale(1);
+      filter: brightness(0.92) saturate(1.04);
+    }
+
+    .acc-bar-tint {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transition: opacity 0.55s ease;
+      opacity: 0.9;
+    }
+
+    .acc-panel[data-accent="teal"] .acc-bar-tint {
+      background: linear-gradient(180deg, rgba(98, 182, 203, 0.94), rgba(62, 142, 158, 0.96));
+    }
+    .acc-panel[data-accent="sage"] .acc-bar-tint {
+      background: linear-gradient(180deg, rgba(168, 209, 154, 0.95), rgba(111, 162, 101, 0.96));
+    }
+    .acc-panel[data-accent="slate"] .acc-bar-tint {
+      background: linear-gradient(180deg, rgba(54, 78, 88, 0.92), rgba(37, 52, 58, 0.96));
+    }
+    .acc-panel[data-accent="sky"] .acc-bar-tint {
+      background: linear-gradient(180deg, rgba(124, 196, 224, 0.94), rgba(74, 150, 178, 0.96));
+    }
+    .acc-panel[data-accent="mint"] .acc-bar-tint {
+      background: linear-gradient(180deg, rgba(114, 176, 158, 0.94), rgba(68, 126, 114, 0.96));
+    }
+
+    .acc-panel.is-active .acc-bar-tint {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .acc-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(20, 32, 38, 0.66) 0%, rgba(20, 32, 38, 0.22) 46%, rgba(20, 32, 38, 0.82) 100%);
+      opacity: 0;
+      transition: opacity 0.55s ease;
+      pointer-events: none;
+    }
+
+    .acc-panel.is-active .acc-scrim {
+      opacity: 1;
+    }
+
+    .acc-vertical-label {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 12px 30px;
+      color: #FFFFFF;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .acc-panel.is-active .acc-vertical-label {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.92);
+    }
+
+    .acc-bar-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      opacity: 0.92;
+    }
+
+    .acc-bar-title {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .acc-content {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      padding: clamp(24px, 3.2vw, 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.5s var(--ease-expo) 0.18s, transform 0.6s var(--ease-expo) 0.18s;
+    }
+
+    .acc-panel.is-active .acc-content {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .acc-counter {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #C2E9FF;
+      margin-bottom: 10px;
+    }
+
+    .acc-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 3.4vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.05;
+      margin-bottom: 12px;
+      max-width: 520px;
+    }
+
+    .acc-desc {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 460px;
+      line-height: 1.55;
+    }
+
+    .acc-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .acc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .acc-tag {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    /* Botão '+' com texto circular giratório e animação pulse */
+    .acc-plus-wrap {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .acc-circular-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: spinCircularText 10s linear infinite;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .acc-circular-svg text {
+      fill: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8.6px;
+      font-weight: 700;
+      letter-spacing: 0.21em;
+      text-transform: uppercase;
+    }
+
+    .acc-plus-wrap:hover .acc-circular-svg {
+      animation-duration: 4.5s;
+    }
+
+    @keyframes spinCircularText {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .acc-plus-btn {
+      position: relative;
+      z-index: 2;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      animation: plusBreath 2s ease-in-out infinite;
+      transition: transform 0.35s var(--ease-expo), background 0.3s ease, color 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .acc-plus-btn::before,
+    .acc-plus-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(194, 233, 255, 0.9);
+      background: rgba(255, 255, 255, 0.24);
+      z-index: -1;
+      pointer-events: none;
+      animation: plusPulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .acc-plus-btn::after {
+      animation-delay: 0.9s;
+    }
+
+    @keyframes plusPulseRing {
+      0% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(1.78);
+        opacity: 0;
+      }
+    }
+
+    @keyframes plusBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .acc-plus-wrap:hover .acc-plus-btn {
+      animation: none;
+      transform: scale(1.14) rotate(90deg);
+      background: var(--sage);
+      color: var(--ink);
+    }
+
+    /* =========================================
+       SEÇÃO 2 — GALERIA COMPLETA (8 PEÇAS)
+    ========================================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 34px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      border: 1px solid rgba(98, 182, 203, 0.25);
+      color: var(--ink-soft);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.3s var(--ease-expo);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--teal);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .filter-btn.is-active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 12px 26px rgba(37, 52, 58, 0.16);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .art-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(98, 182, 203, 0.16);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.45s var(--ease-expo), box-shadow 0.45s ease;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .art-card:hover {
+      box-shadow: var(--shadow-float);
+    }
+
+    .art-card.is-hidden {
+      display: none;
+    }
+
+    .art-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .art-thumb img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-expo);
+    }
+
+    .art-card:hover .art-thumb img {
+      transform: scale(1.08);
+    }
+
+    .art-cat-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-deep);
+    }
+
+    .art-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .art-body h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .art-body p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .art-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      margin-top: 4px;
+      transition: gap 0.3s ease;
+    }
+
+    .art-card:hover .art-cta-link {
+      gap: 10px;
+    }
+
+    /* =========================================
+       SEÇÃO 3 — PEÇAS PERSONALIZADAS
+    ========================================= */
+    .custom-section {
+      background: linear-gradient(135deg, #D9F1FF 0%, #EFF9F3 100%);
+      overflow: hidden;
+    }
+
+    .custom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .custom-features {
+      display: grid;
+      gap: 14px;
+      margin: 28px 0 32px;
+    }
+
+    .custom-feat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 30px rgba(37, 52, 58, 0.05);
+      transition: transform 0.35s var(--ease-expo);
+    }
+
+    .custom-feat-item:hover {
+      transform: translateX(6px);
+    }
+
+    .feat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--brand-gradient);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .custom-feat-item h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .custom-feat-item p {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    .custom-visuals {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .custom-photo-card {
+      border-radius: 26px;
+      overflow: hidden;
+      background: #FFFFFF;
+      padding: 10px;
+      box-shadow: var(--shadow-float);
+      cursor: pointer;
+      transition: transform 0.4s var(--ease-expo), box-shadow 0.4s ease;
+    }
+
+    .custom-photo-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 32px 72px rgba(37, 52, 58, 0.18);
+    }
+
+    .custom-photo-card.offset {
+      margin-top: 42px;
+    }
+
+    .custom-photo-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #D5F0FF 0%, #E7F7F2 55%, #DCEFD8 100%);
+    }
+
+    .custom-photo-media img,
+    .custom-photo-media video.custom-media {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-expo);
+    }
+
+    .custom-photo-card:hover .custom-photo-media img,
+    .custom-photo-card:hover .custom-photo-media video.custom-media {
+      transform: scale(1.04);
+    }
+
+    .video-badge-glass {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(37, 52, 58, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+    }
+
+    .video-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    .video-ctrl-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 4;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: transform 0.3s var(--ease-expo), background 0.3s ease;
+    }
+
+    .video-ctrl-btn:hover {
+      transform: scale(1.1);
+      background: #FFFFFF;
+      color: var(--teal-deep);
+    }
+
+    .custom-photo-cap {
+      padding: 12px 8px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .custom-photo-cap span {
+      font-size: 0.7rem;
+      color: var(--teal-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* =========================================
+       SEÇÃO 4 — SOBRE A ARTISTA
+    ========================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .about-photo-frame {
+      position: relative;
+      border-radius: 30px;
+      padding: 14px;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-float);
+    }
+
+    .about-photo-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .about-photo-media img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-floating-chip {
+      position: absolute;
+      bottom: -18px;
+      right: -12px;
+      z-index: 3;
+      padding: 16px 22px;
+      border-radius: 20px;
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 20px 44px rgba(37, 52, 58, 0.25);
+    }
+
+    .about-floating-chip strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      line-height: 1.05;
+      color: var(--bg);
+    }
+
+    .about-floating-chip span {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+
+    .artist-blockquote {
+      margin: 22px 0 24px;
+      padding: 20px 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(194, 233, 255, 0.45) 0%, rgba(168, 209, 154, 0.25) 100%);
+      border-left: 4px solid var(--teal-deep);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .about-copy p {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+      line-height: 1.72;
+    }
+
+    .attendance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      border: 1px solid rgba(98, 182, 203, 0.35);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--teal-deep);
+      margin-top: 6px;
+      box-shadow: 0 8px 20px rgba(37, 52, 58, 0.05);
+    }
+
+    .about-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(98, 182, 203, 0.24);
+    }
+
+    .metric-box strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .metric-box span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       SEÇÃO 5 — COMO ENCOMENDAR
+    ========================================= */
+    .steps-section {
+      background: #FFFFFF;
+    }
+
+    .steps-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .steps-progress-track {
+      position: absolute;
+      top: 34px;
+      left: 6%;
+      right: 6%;
+      height: 3px;
+      background: rgba(98, 182, 203, 0.18);
+      border-radius: 3px;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .steps-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--brand-gradient);
+    }
+
+    .step-card {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border-radius: 26px;
+      padding: 28px;
+      border: 1px solid rgba(98, 182, 203, 0.2);
+      transition: transform 0.4s var(--ease-expo), box-shadow 0.4s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .step-num {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--brand-gradient);
+      color: #FFFFFF;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 26px rgba(98, 182, 203, 0.3);
+    }
+
+    .step-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    /* =========================================
+       SEÇÃO 6 — CARINHO DE QUEM ADMIRA
+    ========================================= */
+    .love-section {
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .love-marquee {
+      display: flex;
+      width: max-content;
+      gap: 20px;
+      animation: marqueeRun 38s linear infinite;
+    }
+
+    .love-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    .love-card {
+      width: 340px;
+      padding: 26px;
+      border-radius: 24px;
+      background: #FFFFFF;
+      border: 1px solid rgba(98, 182, 203, 0.18);
+      box-shadow: var(--shadow-soft);
+      flex-shrink: 0;
+    }
+
+    .love-stars {
+      color: var(--teal);
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .love-card p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.28rem;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .love-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* =========================================
+       CHAMADA FINAL + RODAPÉ
+    ========================================= */
+    .cta-final {
+      padding: clamp(72px, 9vw, 118px) 0;
+      background: linear-gradient(160deg, var(--bg) 0%, #DFF4F2 55%, #ECF7EA 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: clamp(36px, 5vw, 60px);
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-float);
+    }
+
+    .cta-logo-vert {
+      width: 150px;
+      margin: 0 auto 22px;
+      filter: drop-shadow(0 8px 18px rgba(37, 52, 58, 0.08));
+    }
+
+    .cta-box h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .cta-box p {
+      font-size: 0.98rem;
+      color: var(--ink-soft);
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .cta-note {
+      margin-top: 22px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--teal-deep);
+    }
+
+    footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 36px 0;
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--bg);
+    }
+
+    /* =========================================
+       MODAL LIGHTBOX DAS PEÇAS
+    ========================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 32, 38, 0.72);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: min(920px, 100%);
+      background: #FFFFFF;
+      border-radius: 28px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.35);
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.45s var(--ease-expo);
+      position: relative;
+    }
+
+    .modal-overlay.is-open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-img-wrap {
+      position: relative;
+      background: var(--bg);
+      min-height: 360px;
+    }
+
+    .modal-img-wrap img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-info {
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      z-index: 3;
+      transition: transform 0.3s ease;
+    }
+
+    .modal-close:hover {
+      transform: rotate(90deg);
+    }
+
+    /* =========================================
+       RESPONSIVO
+    ========================================= */
+    @media (max-width: 1080px) {
+      .hero-ui {
+        grid-template-columns: 1fr;
+        align-content: end;
+        padding-bottom: 84px;
+      }
+      .hero-right {
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: flex-start;
+      }
+      .hero-glass-card {
+        max-width: 280px;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .custom-grid,
+      .about-grid,
+      .modal-card {
+        grid-template-columns: 1fr;
+      }
+      .steps-wrap {
+        grid-template-columns: 1fr;
+      }
+      .steps-progress-track {
+        display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-pill-group {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: flex;
+      }
+      .site-header.menu-open .nav-pill-group {
+        display: flex;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: rgba(255, 255, 255, 0.97);
+        padding: 12px;
+        border-radius: 22px;
+        box-shadow: var(--shadow-float);
+      }
+      .btn-header span {
+        display: none;
+      }
+      .accordion-stage {
+        flex-direction: column;
+        height: auto;
+      }
+      .acc-panel {
+        flex: none;
+        min-width: 100%;
+        height: 74px;
+        transition: height 0.65s var(--ease-expo);
+      }
+      .acc-panel.is-active {
+        flex: none;
+        height: 440px;
+      }
+      .acc-vertical-label {
+        flex-direction: row;
+        padding: 0 22px;
+      }
+      .acc-bar-title {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 0.96rem;
+      }
+      .hero-right {
+        flex-direction: column;
+      }
+      .hero-glass-card {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .custom-visuals {
+        grid-template-columns: 1fr;
+      }
+      .custom-photo-card.offset {
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra de progresso de rolagem -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <!-- Cursor halo suave para desktop -->
+  <div class="cursor-halo" id="cursorHalo"></div>
+
+  <!-- =========================================
+       NAVBAR FLUTUANTE ESTILO PILL
+  ========================================= -->
+  <header class="site-header" id="siteHeader">
+    <a href="#inicio" class="brand-link" aria-label="Taciana Ottoni Início">
+      <img src="https://res.cloudinary.com/dtshawz5x/image/upload/v1797722166/IDENTIDADE_PRINCIPAL_gjgffe.png" alt="Logo Taciana Ottoni" />
+    </a>
+
+    <nav class="nav-pill-group" id="navMenu" aria-label="Navegação principal">
+      <a href="#inicio" class="is-active">Início</a>
+      <a href="#destaques">Destaques</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#personalizados">Personalizados</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#encomendar">Encomendar</a>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:8px;">
+      <a href="#" class="btn-header js-whatsapp" data-msg="Olá Taciana! Vi sua página e gostaria de saber mais sobre suas peças disponíveis.">
+        <span>Encomendar</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================
+       HERO CINEMATOGRÁFICO (LIMPO, SEM NOME ATRÁS)
+  ========================================= -->
+  <section class="hero" id="inicio">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+
+    <!-- Fallback delicado exibido automaticamente na prévia se o MP4 local não estiver carregado -->
+    <div class="hero-fallback-visual" id="heroFallbackVisual" aria-hidden="true">
+      <svg class="hero-svg-bird" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="birdGrad" x1="60" y1="40" x2="280" y2="220" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#3E8E9E"/>
+            <stop offset="55%" stop-color="#62B6CB"/>
+            <stop offset="100%" stop-color="#8BC48A"/>
+          </linearGradient>
+        </defs>
+        <!-- Galho fino -->
+        <path d="M188 312 C192 272, 186 238, 174 204" stroke="#5D6763" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Silhueta artística do beija-flor -->
+        <path d="M110 116 L154 123 C163 114, 176 113, 185 121 C199 134, 214 152, 232 178 C215 174, 201 171, 188 175 C175 180, 169 193, 173 204 C162 197, 157 183, 160 168 C162 156, 159 144, 151 135 L110 116 Z" fill="url(#birdGrad)" opacity="0.88"/>
+        <path d="M186 130 C216 108, 250 100, 274 104 C256 126, 234 146, 206 158" stroke="url(#birdGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+        <path d="M192 142 C218 134, 242 134, 260 140 C244 156, 224 166, 202 170" stroke="#62B6CB" stroke-width="3.5" stroke-linecap="round" opacity="0.58"/>
+        <circle cx="164" cy="126" r="2.8" fill="#F3FAFE"/>
+      </svg>
+    </div>
+
+    <!-- Vídeo oficial do beija-flor mesclado ao fundo -->
+    <div class="hero-video-stage">
+      <video id="heroVideo" class="hero-video" autoplay muted playsinline preload="auto">
+        <source src="assets/hero-beijaflor.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <!-- Interface revelada exatamente em REVEAL_AT (2.0s) -->
+    <div class="hero-ui">
+      <div class="hero-left">
+        <div class="hero-kicker hero-reveal-item delay-1">
+          <span class="dot"></span>
+          Mucuri, Teófilo Otoni - MG &bull; Atendimento Online
+        </div>
+        <h1 class="hero-title hero-reveal-item delay-2">
+          Arte em porcelana e <em>bordado à mão</em>, feita peça por peça.
+        </h1>
+        <p class="hero-quote hero-reveal-item delay-3">
+          “A vida é Porcelana fina, pintada à mão com o pincel da delicadeza!”
+        </p>
+        <p class="hero-desc hero-reveal-item delay-3">
+          Porcelanas pintadas à mão, pintura de agulha 3D em renda e telas autorais que unem fé, natureza e exclusividade.
+        </p>
+        <div class="hero-actions hero-reveal-item delay-4">
+          <a href="#destaques" class="btn-primary magnetic">
+            Explorar peças em destaque
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#" class="btn-secondary magnetic js-whatsapp" data-msg="Olá Taciana! Gostaria de conhecer as peças disponíveis no seu ateliê.">
+            Falar no WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Coluna central livre para o pouso do beija-flor -->
+      <div aria-hidden="true"></div>
+
+      <!-- Cards flutuantes à direita -->
+      <div class="hero-right">
+        <div class="hero-glass-card hero-reveal-item delay-3">
+          <div class="card-badge-row">
+            <span class="card-pill">Peças Autorais</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3E8E9E" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          </div>
+          <h3>Porcelana &amp; Bordado 3D</h3>
+          <p>Criações exclusivas com ouro matte, pintura manual e renda emoldurada.</p>
+        </div>
+
+        <div class="hero-glass-card hero-reveal-item delay-5">
+          <div class="card-badge-row">
+            <span class="card-pill sage">Sob Encomenda</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#46733D" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Presentes Afetivos</h3>
+          <p>Somente com horário marcado e atendimento online para peças personalizadas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-bottom-bar hero-reveal-item delay-5">
+      <button type="button" class="replay-btn" id="replayHeroBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Repetir voo
+      </button>
+      <a href="#destaques" class="scroll-cue">
+        <span>Role para descobrir</span>
+        <span class="scroll-cue-line"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================
+       FAIXA MARQUEE INFINITA
+  ========================================= -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-item">
+        <span>Porcelana Pintada à Mão</span><span class="marquee-star">&diams;</span>
+        <span>Bordado 3D em Renda</span><span class="marquee-star">&diams;</span>
+        <span>Série Joias da Natureza</span><span class="marquee-star">&diams;</span>
+        <span>Arte Sacra &amp; Afetiva</span><span class="marquee-star">&diams;</span>
+        <span>Mucuri, Teófilo Otoni - MG</span><span class="marquee-star">&diams;</span>
+        <span>Atendimento Online</span><span class="marquee-star">&diams;</span>
+      </div>
+      <div class="marquee-item">
+        <span>Porcelana Pintada à Mão</span><span class="marquee-star">&diams;</span>
+        <span>Bordado 3D em Renda</span><span class="marquee-star">&diams;</span>
+        <span>Série Joias da Natureza</span><span class="marquee-star">&diams;</span>
+        <span>Arte Sacra &amp; Afetiva</span><span class="marquee-star">&diams;</span>
+        <span>Mucuri, Teófilo Otoni - MG</span><span class="marquee-star">&diams;</span>
+        <span>Atendimento Online</span><span class="marquee-star">&diams;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       SEÇÃO 1 — OBRAS EM DESTAQUE (ACORDEÃO)
+  ========================================= -->
+  <section class="content-section showcase-section" id="destaques">
+    <div class="container">
+      <div class="section-head gs-reveal">
+        <div>
+          <div class="section-tag">Obras em Destaque</div>
+          <h2 class="section-title">Clique nas barras ao lado para <em>revelar</em> cada criação</h2>
+        </div>
+        <p class="section-subtitle">
+          Cinco peças que traduzem o olhar delicado de Taciana Ottoni — da arte sacra em porcelana ao bordado tridimensional em renda.
+        </p>
+      </div>
+
+      <div class="accordion-stage gs-reveal" id="accordionShowcase">
+        <!-- Painel 01 -->
+        <article class="acc-panel is-active" data-accent="teal"
+                 data-title="Nossa Senhora das Graças"
+                 data-cat="Arte em Porcelana"
+                 data-img="assets/galeria1.webp"
+                 data-desc="Imagem sacra pintada à mão em porcelana fina com acabamento delicado, expressão serena e riqueza de detalhes que inspiram fé e acolhimento.">
+          <img class="acc-bg js-asset-img" src="assets/galeria1.webp" data-label="Nossa Senhora das Graças" alt="Nossa Senhora das Graças em porcelana pintada à mão" />
+          <div class="acc-bar-tint"></div>
+          <div class="acc-scrim"></div>
+          <div class="acc-vertical-label">
+            <span class="acc-bar-num">01</span>
+            <span class="acc-bar-title">Nossa Senhora das Graças</span>
+          </div>
+          <div class="acc-content">
+            <div>
+              <span class="acc-counter">01 / 05</span>
+              <h3 class="acc-title">Nossa Senhora das Graças</h3>
+              <p class="acc-desc">A obra mais admirada do ateliê: imagem sacra em porcelana pintada à mão com pinceladas suaves e acabamento autoral para ambientes de fé.</p>
+            </div>
+            <div class="acc-footer">
+              <div class="acc-tags">
+                <span class="acc-tag">Porcelana</span>
+                <span class="acc-tag">Arte Sacra</span>
+                <span class="acc-tag">Pintura à mão</span>
+              </div>
+              <div class="acc-plus-wrap js-open-modal" role="button" tabindex="0" aria-label="Ver detalhes de Nossa Senhora das Graças">
+                <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs><path id="circlePath1" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
+                  <text><textPath href="#circlePath1" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
+                </svg>
+                <button type="button" class="acc-plus-btn" tabindex="-1">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Painel 02 -->
+        <article class="acc-panel" data-accent="sage"
+                 data-title="Golfinho em Ouro Matte"
+                 data-cat="Porcelana Decorativa"
+                 data-img="assets/galeria2.webp"
+                 data-desc="Peça decorativa escultural em porcelana com aplicação artesanal de ouro matte. Brilho acetinado sofisticado que valoriza aparadores e salas de estar.">
+          <img class="acc-bg js-asset-img" src="assets/galeria2.webp" data-label="Golfinho em Ouro Matte" alt="Golfinho em Ouro Matte" />
+          <div class="acc-bar-tint"></div>
+          <div class="acc-scrim"></div>
+          <div class="acc-vertical-label">
+            <span class="acc-bar-num">02</span>
+            <span class="acc-bar-title">Golfinho em Ouro Matte</span>
+          </div>
+          <div class="acc-content">
+            <div>
+              <span class="acc-counter">02 / 05</span>
+              <h3 class="acc-title">Golfinho em Ouro Matte</h3>
+              <p class="acc-desc">Movimento fluido em porcelana com acabamento em ouro matte aplicado manualmente — sofisticação atemporal para o design de interiores.</p>
+            </div>
+            <div class="acc-footer">
+              <div class="acc-tags">
+                <span class="acc-tag">Ouro Matte</span>
+                <span class="acc-tag">Interior Design</span>
+                <span class="acc-tag">Exclusiva</span>
+              </div>
+              <div class="acc-plus-wrap js-open-modal" role="button" tabindex="0" aria-label="Ver detalhes de Golfinho em Ouro Matte">
+                <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs><path id="circlePath2" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
+                  <text><textPath href="#circlePath2" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
+                </svg>
+                <button type="button" class="acc-plus-btn" tabindex="-1">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Painel 03 -->
+        <article class="acc-panel" data-accent="slate"
+                 data-title="Tela Tucanos — Joias da Natureza"
+                 data-cat="Pintura em Tela"
+                 data-img="assets/galeria3.webp"
+                 data-desc="Óleo sobre tela 30×40 cm integrante da Série Joias da Natureza. Cores vibrantes, realismo poético e celebração da fauna brasileira.">
+          <img class="acc-bg js-asset-img" src="assets/galeria3.webp" data-label="Tela Tucanos — Joias da Natureza" alt="Tela Tucanos Série Joias da Natureza" />
+          <div class="acc-bar-tint"></div>
+          <div class="acc-scrim"></div>
+          <div class="acc-vertical-label">
+            <span class="acc-bar-num">03</span>
+            <span class="acc-bar-title">Tela Tucanos</span>
+          </div>
+          <div class="acc-content">
+            <div>
+              <span class="acc-counter">03 / 05</span>
+              <h3 class="acc-title">Tela Tucanos</h3>
+              <p class="acc-desc">Série Joias da Natureza em óleo sobre tela (30&times;40 cm). Luminosidade, textura e realismo que trazem a exuberância da natureza para dentro de casa.</p>
+            </div>
+            <div class="acc-footer">
+              <div class="acc-tags">
+                <span class="acc-tag">Óleo sobre Tela</span>
+                <span class="acc-tag">30&times;40 cm</span>
+                <span class="acc-tag">Joias da Natureza</span>
+              </div>
+              <div class="acc-plus-wrap js-open-modal" role="button" tabindex="0" aria-label="Ver detalhes de Tela Tucanos">
+                <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs><path id="circlePath3" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
+                  <text><textPath href="#circlePath3" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
+                </svg>
+                <button type="button" class="acc-plus-btn" tabindex="-1">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Painel 04 -->
+        <article class="acc-panel" data-accent="sky"
+                 data-title="Borboleta Morpho Rhethenor"
+                 data-cat="Bordado 3D em Renda"
+                 data-img="assets/galeria5.webp"
+                 data-desc="Pintura de agulha com relevo tridimensional bordada à mão diretamente sobre renda delicada e emoldurada como uma verdadeira joia têxtil.">
+          <img class="acc-bg js-asset-img" src="assets/galeria5.webp" data-label="Borboleta Morpho Rhethenor" alt="Bordado Borboleta Morpho Rhethenor em renda" />
+          <div class="acc-bar-tint"></div>
+          <div class="acc-scrim"></div>
+          <div class="acc-vertical-label">
+            <span class="acc-bar-num">04</span>
+            <span class="acc-bar-title">Borboleta em Renda</span>
+          </div>
+          <div class="acc-content">
+            <div>
+              <span class="acc-counter">04 / 05</span>
+              <h3 class="acc-title">Borboleta Morpho Rhethenor</h3>
+              <p class="acc-desc">Pintura de agulha em relevo 3D bordada sobre renda e emoldurada — uma obra têxtil que parece pronta para levantar voo.</p>
+            </div>
+            <div class="acc-footer">
+              <div class="acc-tags">
+                <span class="acc-tag">Bordado 3D</span>
+                <span class="acc-tag">Pintura de Agulha</span>
+                <span class="acc-tag">Emoldurada</span>
+              </div>
+              <div class="acc-plus-wrap js-open-modal" role="button" tabindex="0" aria-label="Ver detalhes de Borboleta Morpho Rhethenor">
+                <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs><path id="circlePath4" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
+                  <text><textPath href="#circlePath4" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
+                </svg>
+                <button type="button" class="acc-plus-btn" tabindex="-1">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Painel 05 -->
+        <article class="acc-panel" data-accent="mint"
+                 data-title="O Sonho de uma Ninfa"
+                 data-cat="Peça Autoral em Porcelana"
+                 data-img="assets/galeria7.webp"
+                 data-desc="Cabeça decorativa em porcelana adornada à mão com flores e borboletas. Uma peça poética e autoral que rouba olhares em qualquer ambiente.">
+          <img class="acc-bg js-asset-img" src="assets/galeria7.webp" data-label="O Sonho de uma Ninfa" alt="O Sonho de uma Ninfa em porcelana" />
+          <div class="acc-bar-tint"></div>
+          <div class="acc-scrim"></div>
+          <div class="acc-vertical-label">
+            <span class="acc-bar-num">05</span>
+            <span class="acc-bar-title">O Sonho de uma Ninfa</span>
+          </div>
+          <div class="acc-content">
+            <div>
+              <span class="acc-counter">05 / 05</span>
+              <h3 class="acc-title">O Sonho de uma Ninfa</h3>
+              <p class="acc-desc">Escultura de cabeça em porcelana adornada com flores e borboletas pintadas à mão — delicadeza lúdica e presença artística marcante.</p>
+            </div>
+            <div class="acc-footer">
+              <div class="acc-tags">
+                <span class="acc-tag">Porcelana Autoral</span>
+                <span class="acc-tag">Flores &amp; Borboletas</span>
+                <span class="acc-tag">Peça Única</span>
+              </div>
+              <div class="acc-plus-wrap js-open-modal" role="button" tabindex="0" aria-label="Ver detalhes de O Sonho de uma Ninfa">
+                <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs><path id="circlePath5" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
+                  <text><textPath href="#circlePath5" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
+                </svg>
+                <button type="button" class="acc-plus-btn" tabindex="-1">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       SEÇÃO 2 — GALERIA COMPLETA (8 PEÇAS)
+  ========================================= -->
+  <section class="content-section" id="galeria">
+    <div class="container">
+      <div class="section-head gs-reveal">
+        <div>
+          <div class="section-tag">Vitrine do Ateliê</div>
+          <h2 class="section-title">Galeria de <em>peças autorais</em></h2>
+        </div>
+        <p class="section-subtitle">
+          Cada criação nasce sem pressa, com técnica apurada e carinho em cada pincelada ou ponto de agulha.
+        </p>
+      </div>
+
+      <div class="filter-bar gs-reveal" role="tablist" aria-label="Filtrar obras por categoria">
+        <button class="filter-btn is-active" data-filter="all">Todas (8)</button>
+        <button class="filter-btn" data-filter="porcelana">Porcelana</button>
+        <button class="filter-btn" data-filter="bordado">Bordado 3D</button>
+        <button class="filter-btn" data-filter="telas">Telas</button>
+        <button class="filter-btn" data-filter="personalizado">Personalizados</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- 1 -->
+        <article class="art-card tilt-card gs-card" data-category="porcelana"
+                 data-title="Nossa Senhora das Graças" data-cat="Porcelana • Arte Sacra"
+                 data-img="assets/galeria1.webp"
+                 data-desc="Imagem sacra em porcelana pintada à mão. Uma das obras mais queridas do ateliê, perfeita para abençoar e iluminar o lar.">
+          <div class="art-thumb">
+            <img class="js-asset-img" src="assets/galeria1.webp" data-label="Nossa Senhora das Graças" alt="Nossa Senhora das Graças" loading="lazy" />
+            <span class="art-cat-badge">Porcelana</span>
+          </div>
+          <div class="art-body">
+            <div>
+              <h3>Nossa Senhora das Graças</h3>
+              <p>Imagem sacra em porcelana pintada à mão com acabamento delicado.</p>
+            </div>
+            <span class="art-cta-link">Ver detalhes &rarr;</span>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="art-card tilt-card gs-card" data-category="porcelana"
+                 data-title="Golfinho em Ouro Matte" data-cat="Porcelana Decorativa"
+                 data-img="assets/galeria2.webp"
+                 data-desc="Peça decorativa em porcelana com aplicação artesanal de ouro matte, unindo leveza e sofisticação.">
+          <div class="art-thumb">
+            <img class="js-asset-img" src="assets/galeria2.webp" data-label="Golfinho em Ouro Matte" alt="Golfinho em Ouro Matte" loading="lazy" />
+            <span class="art-cat-badge">Porcelana</span>
+          </div>
+          <div class="art-body">
+            <div>
+              <h3>Golfinho em Ouro Matte</h3>
+              <p>Acabamento acetinado em ouro matte para compor ambientes sofisticados.</p>
+            </div>
+            <span class="art-cta-link">Ver detalhes &rarr;</span>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="art-card tilt-card gs-card" data-category="telas"
+                 data-title="Tela Tucanos — Joias da Natureza" data-cat="Óleo sobre Tela • 30×40 cm"
+                 data-img="assets/galeria3.webp"
+                 data-desc="Pintura autoral em óleo sobre tela (30×40 cm) da Série Joias da Natureza, celebrando as cores vivas das aves brasileiras.">
+          <div class="art-thumb">
+            <img class="js-asset-img" src="assets/galeria3.webp" data-label="Tela Tucanos" alt="Tela Tucanos" loading="lazy" />
+            <span class="art-cat-badge">Telas</span>
+          </div>
+          <div class="art-body">
+            <div>
+              <h3>Tela Tucanos</h3>
+              <p>Série Joias da Natureza &bull; Óleo sobre tela 30&times;40 cm.</p>
+            </div>
+            <span class="art-cta-link">Ver detalhes &rarr;</span>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="art-card tilt-card gs-card" data-category="porcelana"
+                 data-title="Xícara de Chá Sonhos da Alice" data-cat="Porcelana Pintada à Mão"
+                 data-img="assets/galeria4.webp"
+                 data-desc="Xícara de chá pintada à mão com inspiração lúdica e detalhes encantadores para transformar a pausa do chá em poesia.">
+          <div class="art-thumb">
+            <img class="js-asset-img" src="assets/galeria4.webp" data-label="Xícara Sonhos da Alice" alt="Xícara de Chá Sonhos da Alice" loading="lazy" />
+            <span class="art-cat-badge">Porcelana</span>
+          </div>
+          <div class="art-body">
+            <div>
+              <h3>Xícara Sonhos da Alice</h3>
+              <p>Porcelana pintada à mão com encanto lúdico para mesa posta afetiva.</p>
+            </div>
+            <span class="art-cta-link">Ver detalhes &rarr;</span>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="art-card tilt-card gs-card" data-category="bordado"
+                 data-title="Borboleta Morpho Rhethenor" data-cat="Bordado 3D em Renda"
+                 data-img="assets/galeria5.webp"
+                 data-desc="Pintura de agulha tridimensional bordada à mão em renda e emoldurada com acabamento de galeria.">
+          <div class="art-thumb">
+            <img class="js-asset-img" src="assets/galeria5.webp" data-label="Borboleta Morpho Rhethenor" alt="Bordado Borboleta Morpho Rhethenor" loading="lazy" />
+            <span class="art-cat-badge">Bordado 3D</span>
+          </div>
+          <div class="art-body">
+            <div>
+              <h3>Borboleta Morpho Rhethenor</h3>
+              <p>Pintura de agulha 3D bordada à mão em renda e emoldurada.</p>
+            </div>
+            <span class="art-cta-link">Ver detalhes &rarr;</span>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="art-card tilt-card gs-card" data-category="porcelana"
+                 data-title="Prato Amor-Perfeito" data-cat="Porcelana • Decalques + Pintura"
+                 data-img="assets/galeria6.webp"
+                 data-desc="Prato decorativo e de mesa posta combinando decalques selecionados e pintura manual minuciosa.">
+          <div class="art-thumb">
+            <img class="js-asset-img" src="assets/galeria6.webp" data-label="Prato Amor-Perfeito" alt="Prato Amor-Perfeito" loading="lazy" />
+            <span class="art-cat-badge">Porcelana</span>
+          </div>
+          <div class="art-body">
+            <div>
+              <h3>Prato Amor-Perfeito</h3>
+              <p>Composição floral combinando decalques artesanais e pintura à mão.</p>
+            </div>
+            <span class="art-cta-link">Ver detalhes &rarr;</span>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="art-card tilt-card gs-card" data-category="porcelana"
+                 data-title="O Sonho de uma Ninfa" data-cat="Peça Autoral em Porcelana"
+                 data-img="assets/galeria7.webp"
+                 data-desc="Cabeça decorativa de porcelana repleta de flores e borboletas pintadas à mão. Obra poética e colecionável.">
+          <div class="art-thumb">
+            <img class="js-asset-img" src="assets/galeria7.webp" data-label="O Sonho de uma Ninfa" alt="O Sonho de uma Ninfa" loading="lazy" />
+            <span class="art-cat-badge">Porcelana</span>
+          </div>
+          <div class="art-body">
+            <div>
+              <h3>O Sonho de uma Ninfa</h3>
+              <p>Cabeça de porcelana autoral adornada com flores e borboletas.</p>
+            </div>
+            <span class="art-cta-link">Ver detalhes &rarr;</span>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="art-card tilt-card gs-card" data-category="personalizado"
+                 data-title="Anjinha da Lara" data-cat="Peça Personalizada"
+                 data-img="assets/galeria8.webp"
+                 data-desc="Peça personalizada em porcelana criada especialmente com o nome da criança — uma lembrança afetiva para guardar por toda a vida.">
+          <div class="art-thumb">
+            <img class="js-asset-img" src="assets/galeria8.webp" data-label="Anjinha da Lara" alt="Anjinha da Lara" loading="lazy" />
+            <span class="art-cat-badge">Personalizado</span>
+          </div>
+          <div class="art-body">
+            <div>
+              <h3>Anjinha da Lara</h3>
+              <p>Anjinha em porcelana personalizada sob encomenda para criança.</p>
+            </div>
+            <span class="art-cta-link">Ver detalhes &rarr;</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       SEÇÃO 3 — PEÇAS PERSONALIZADAS
+  ========================================= -->
+  <section class="content-section custom-section" id="personalizados">
+    <div class="container">
+      <div class="custom-grid">
+        <div class="gs-reveal">
+          <div class="section-tag">Encomendas com Significado</div>
+          <h2 class="section-title">Presentes <em>personalizados</em> que atravessam gerações</h2>
+          <p style="margin-top:16px;color:var(--ink-soft);">
+            Mais do que um objeto decorativo, uma peça pintada à mão carrega nome, história e afeto. Ideal para eternizar celebrações que merecem algo irrepetível.
+          </p>
+
+          <div class="custom-features">
+            <div class="custom-feat-item">
+              <div class="feat-icon">&#10022;</div>
+              <div>
+                <h4>Taças em Tinta Lustre com Ouro</h4>
+                <p>Pintadas à mão com tinta lustre (ouro na fórmula), iniciais personalizadas e libélulas em ouro para vidro.</p>
+              </div>
+            </div>
+            <div class="custom-feat-item">
+              <div class="feat-icon">&#9825;</div>
+              <div>
+                <h4>Quadros em Aquarela Infantil</h4>
+                <p>Ilustrações afetivas em aquarela com o nome da criança e detalhes em strass Swarovski para decorar quartos de bebê.</p>
+              </div>
+            </div>
+            <div class="custom-feat-item">
+              <div class="feat-icon">&#10047;</div>
+              <div>
+                <h4>Presentes Sob Encomenda</h4>
+                <p>Canecas de 15 anos, anjinhas com nome e alinhamento direto com a Taciana pelo WhatsApp.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#" class="btn-primary magnetic js-whatsapp" data-msg="Olá Taciana! Quero conversar sobre uma peça personalizada sob encomenda.">
+            Solicitar encomenda personalizada
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="custom-visuals">
+          <!-- Card 1: Vídeo Taças em Tinta Lustre -->
+          <article class="custom-photo-card parallax-slow js-custom-modal"
+                   data-title="Taças em Tinta Lustre"
+                   data-cat="Personalizado • Ouro & Iniciais"
+                   data-img="assets/personalizado1.webp"
+                   data-video="assets/personalizado1.mp4"
+                   data-desc="Taças pintadas à mão com tinta lustre — uma tinta especial que contém ouro na fórmula e proporciona brilho único. Finalizadas com iniciais personalizadas e libélulas em ouro para vidro.">
+            <div class="custom-photo-media" id="customVideoWrap">
+              <span class="video-badge-glass">
+                <span class="video-badge-dot"></span>
+                Vídeo &bull; Em movimento
+              </span>
+              <video id="customVideo1" class="custom-media" autoplay muted loop playsinline poster="assets/personalizado1.webp">
+                <source src="assets/personalizado1.mp4" type="video/mp4" />
+              </video>
+              <button type="button" class="video-ctrl-btn" id="customVideoToggle" aria-label="Pausar ou reproduzir vídeo">
+                <svg id="customVideoIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              </button>
+            </div>
+            <div class="custom-photo-cap">
+              Taças em Tinta Lustre
+              <span>Ouro &amp; Iniciais</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Menina Flor Aquarelada -->
+          <article class="custom-photo-card offset parallax-fast js-custom-modal"
+                   data-title="Menina Flor Aquarelada"
+                   data-cat="Personalizado • Aquarela & Strass"
+                   data-img="assets/personalizado2.webp"
+                   data-desc="Menina Flor Aquarelada pintada à mão especialmente para decorar o quarto de bebê, personalizada com o nome da criança e adornada com delicados strass Swarovski.">
+            <div class="custom-photo-media">
+              <img class="js-asset-img" src="assets/personalizado2.webp" data-label="Menina Flor Aquarelada" alt="Menina Flor Aquarelada — Quadro infantil em aquarela com nome e strass Swarovski" loading="lazy" />
+            </div>
+            <div class="custom-photo-cap">
+              Menina Flor Aquarelada
+              <span>Aquarela &amp; Strass</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       SEÇÃO 4 — SOBRE A ARTISTA
+  ========================================= -->
+  <section class="content-section" id="sobre">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-photo-frame gs-reveal parallax-slow">
+          <div class="about-photo-media">
+            <img class="js-asset-img" src="assets/sobre1.webp" data-label="Taciana Ottoni no Ateliê" alt="Taciana Ottoni no ateliê" loading="lazy" />
+          </div>
+          <div class="about-floating-chip">
+            <strong>Mucuri &bull; Teófilo Otoni</strong>
+            <span>Minas Gerais &bull; Brasil</span>
+          </div>
+        </div>
+
+        <div class="about-copy gs-reveal">
+          <div class="section-tag">Sobre a Artista</div>
+          <h2 class="section-title">A delicadeza nas mãos de <em>Taciana Ottoni</em></h2>
+
+          <blockquote class="artist-blockquote">
+            “A vida é Porcelana fina, pintada à mão com o pincel da delicadeza!”
+          </blockquote>
+
+          <p>
+            Em seu ateliê em <strong>Mucuri, Teófilo Otoni - MG</strong>, Taciana Ottoni une duas paixões que exigem paciência, olhar sensível e domínio artesanal: a <strong>pintura à mão em porcelana</strong> e o <strong>bordado tridimensional (pintura de agulha)</strong>, além de suas telas autorais inspiradas na natureza.
+          </p>
+          <p>
+            Cada criação nasce com calma — respeitando o tempo do pincel, da queima na porcelana e de cada ponto sobre a renda. O resultado são peças com alma, fé e beleza serena, pensadas para encantar ambientes e marcar memórias afetivas.
+          </p>
+
+          <div class="attendance-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Somente com horário marcado &bull; Atendimento online
+          </div>
+
+          <div class="about-metrics">
+            <div class="metric-box">
+              <strong>100%</strong>
+              <span>Feito à mão, peça por peça</span>
+            </div>
+            <div class="metric-box">
+              <strong>3 Artes</strong>
+              <span>Porcelana, Bordado 3D e Telas</span>
+            </div>
+            <div class="metric-box">
+              <strong>629+</strong>
+              <span>Obras compartilhadas no Instagram</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       SEÇÃO 5 — COMO ENCOMENDAR
+  ========================================= -->
+  <section class="content-section steps-section" id="encomendar">
+    <div class="container">
+      <div class="section-head gs-reveal">
+        <div>
+          <div class="section-tag">Passo a Passo</div>
+          <h2 class="section-title">Como funciona para <em>encomendar</em> sua peça</h2>
+        </div>
+        <p class="section-subtitle">
+          Atendimento próximo, online e com horário marcado — do primeiro contato até a chegada da sua obra.
+        </p>
+      </div>
+
+      <div class="steps-wrap" id="stepsWrap">
+        <div class="steps-progress-track">
+          <div class="steps-progress-fill" id="stepsProgressFill"></div>
+        </div>
+
+        <div class="step-card gs-card">
+          <div class="step-num">01</div>
+          <h3>Escolha ou imagine</h3>
+          <p>Selecione uma das peças disponíveis na galeria ou compartilhe sua ideia para uma criação personalizada com tema, cores ou nome.</p>
+        </div>
+
+        <div class="step-card gs-card">
+          <div class="step-num">02</div>
+          <h3>Alinhamento no WhatsApp</h3>
+          <p>Conversamos diretamente sobre detalhes, prazos, disponibilidade e valores exclusivos de acordo com o trabalho artesanal escolhido.</p>
+        </div>
+
+        <div class="step-card gs-card">
+          <div class="step-num">03</div>
+          <h3>Produção &amp; envio cuidadoso</h3>
+          <p>Sua peça é pintada ou bordada à mão com todo carinho e embalada com proteção reforçada para chegar impecável até você.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       SEÇÃO 6 — CARINHO DE QUEM ADMIRA
+  ========================================= -->
+  <section class="content-section love-section">
+    <div class="container">
+      <div class="section-head gs-reveal">
+        <div>
+          <div class="section-tag">Reconhecimento</div>
+          <h2 class="section-title">O carinho de quem acompanha <em>cada criação</em></h2>
+        </div>
+        <p class="section-subtitle">
+          Centenas de admiradores acompanham de perto cada nova pincelada e bordado no perfil <strong>@tacianaottoni</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="love-marquee" aria-label="Elogios ao trabalho artesanal">
+      <div class="love-card">
+        <div class="love-stars">&starf;&starf;&starf;&starf;&starf;</div>
+        <p>“Encantada por mais esse seu trabalho. Reflete você: meigo, lindo e acabamento impecável.”</p>
+        <div class="love-meta">Comentário sobre Taças em Tinta Lustre &bull; @tacianaottoni</div>
+      </div>
+      <div class="love-card">
+        <div class="love-stars">&starf;&starf;&starf;&starf;&starf;</div>
+        <p>“Que doçura! Só espero ver muitos outros, apaixonado com minha artista!”</p>
+        <div class="love-meta">Comentário sobre Menina Flor Aquarelada</div>
+      </div>
+      <div class="love-card">
+        <div class="love-stars">&starf;&starf;&starf;&starf;&starf;</div>
+        <p>“Cada detalhe dessa Nossa Senhora transmite uma paz indescritível. Dá para sentir o carinho em cada pincelada.”</p>
+        <div class="love-meta">Comentário sobre Arte Sacra &bull; @tacianaottoni</div>
+      </div>
+      <div class="love-card">
+        <div class="love-stars">&starf;&starf;&starf;&starf;&starf;</div>
+        <p>“A borboleta bordada na renda parece real! Que mãos abençoadas e que delicadeza impressionante.”</p>
+        <div class="love-meta">Comentário sobre Bordado 3D em Renda</div>
+      </div>
+      <!-- Duplicado para loop contínuo -->
+      <div class="love-card">
+        <div class="love-stars">&starf;&starf;&starf;&starf;&starf;</div>
+        <p>“Encantada por mais esse seu trabalho. Reflete você: meigo, lindo e acabamento impecável.”</p>
+        <div class="love-meta">Comentário sobre Taças em Tinta Lustre &bull; @tacianaottoni</div>
+      </div>
+      <div class="love-card">
+        <div class="love-stars">&starf;&starf;&starf;&starf;&starf;</div>
+        <p>“Que doçura! Só espero ver muitos outros, apaixonado com minha artista!”</p>
+        <div class="love-meta">Comentário sobre Menina Flor Aquarelada</div>
+      </div>
+      <div class="love-card">
+        <div class="love-stars">&starf;&starf;&starf;&starf;&starf;</div>
+        <p>“Cada detalhe dessa Nossa Senhora transmite uma paz indescritível. Dá para sentir o carinho em cada pincelada.”</p>
+        <div class="love-meta">Comentário sobre Arte Sacra &bull; @tacianaottoni</div>
+      </div>
+      <div class="love-card">
+        <div class="love-stars">&starf;&starf;&starf;&starf;&starf;</div>
+        <p>“A borboleta bordada na renda parece real! Que mãos abençoadas e que delicadeza impressionante.”</p>
+        <div class="love-meta">Comentário sobre Bordado 3D em Renda</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       CHAMADA FINAL + RODAPÉ
+  ========================================= -->
+  <section class="cta-final">
+    <div class="container">
+      <div class="cta-box gs-reveal">
+        <img class="cta-logo-vert" src="https://res.cloudinary.com/dtshawz5x/image/upload/v1797722166/IDENTIDADE_SECUND%C3%81RIA_fax8mk.png" alt="Logo Taciana Ottoni" />
+        <h2>Leve uma peça única feita à mão para o seu lar</h2>
+        <p>
+          Converse diretamente com a Taciana pelo WhatsApp para consultar peças disponíveis ou criar uma encomenda personalizada cheia de significado.
+        </p>
+        <div class="cta-buttons">
+          <a href="#" class="btn-primary magnetic js-whatsapp" data-msg="Olá Taciana! Vim pela sua página e gostaria de consultar peças disponíveis e encomendas.">
+            Conversar no WhatsApp
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a href="https://www.instagram.com/tacianaottoni/" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic">
+            Seguir @tacianaottoni
+          </a>
+        </div>
+        <div class="cta-note">
+          Mucuri, Teófilo Otoni - MG, Brasil &bull; Somente com horário marcado — atendimento online
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        &copy; <span id="yearNow">2026</span> Taciana Ottoni &bull; Mucuri, Teófilo Otoni - MG, Brasil &bull; Somente com horário marcado — atendimento online
+      </div>
+      <div class="footer-links">
+        <a href="#destaques">Destaques</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#personalizados">Personalizados</a>
+        <a href="https://www.instagram.com/tacianaottoni/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       MODAL LIGHTBOX DAS PEÇAS
+  ========================================= -->
+  <div class="modal-overlay" id="artModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Fechar">&times;</button>
+      <div class="modal-img-wrap" id="modalImgWrap">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-info">
+        <div>
+          <div class="section-tag" id="modalCat" style="margin-bottom:8px;">Porcelana</div>
+          <h3 class="serif" id="modalTitle" style="font-size:2.1rem;line-height:1.1;margin-bottom:14px;">Título da Peça</h3>
+          <p id="modalDesc" style="color:var(--ink-soft);font-size:0.95rem;line-height:1.65;"></p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="#" id="modalWhatsapp" class="btn-primary" style="justify-content:center;">
+            Consultar disponibilidade no WhatsApp
+          </a>
+          <span style="font-size:0.78rem;color:var(--muted);text-align:center;">
+            Atendimento online &bull; Peça artesanal sujeita à disponibilidade ou produção sob encomenda.
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       CONFIGURAÇÃO & ANIMAÇÕES CINEMATOGRÁFICAS
+  ========================================= -->
+  <script>
+    // =====================================================
+    // CONFIGURAÇÕES PRINCIPAIS
+    // =====================================================
+    const REVEAL_AT = 2.0;                  // Segundo exato em que o beija-flor pousa no galho
+    const WHATSAPP_NUMBER = "5533988231325"; // WhatsApp oficial da Taciana Ottoni
+
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+    // Monta links de WhatsApp dinamicamente
+    function buildWaLink(message) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+    document.querySelectorAll(".js-whatsapp").forEach(el => {
+      el.href = buildWaLink(el.dataset.msg || "Olá Taciana! Gostaria de saber mais sobre suas peças.");
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    });
+
+    // =====================================================
+    // FALLBACK ELEGANTE PARA IMAGENS LOCAIS NA PRÉVIA
+    // Mantém os caminhos exatos assets/*.webp para o GitHub
+    // =====================================================
+    function applyAssetFallback(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "true";
+      imgEl.style.display = "none";
+
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      const existing = parent.querySelector(".asset-fallback");
+      if (existing) existing.remove();
+
+      const label = imgEl.dataset.label || imgEl.alt || "Peça Autoral";
+      const filePath = imgEl.getAttribute("src") || "assets/imagem.webp";
+
+      const box = document.createElement("div");
+      box.className = "asset-fallback";
+      box.innerHTML = `
+        <span class="asset-fallback-kicker">Taciana Ottoni &bull; Ateliê</span>
+        <strong class="asset-fallback-title">${label}</strong>
+        <span class="asset-fallback-file">${filePath}</span>
+      `;
+      parent.insertBefore(box, parent.firstChild);
+    }
+
+    document.querySelectorAll(".js-asset-img").forEach(img => {
+      img.addEventListener("error", () => applyAssetFallback(img));
+      if (img.complete && img.naturalWidth === 0) applyAssetFallback(img);
+    });
+
+    // =====================================================
+    // HERO: VIDEO + RUNTIME COLOR SAMPLER + REVEAL_AT
+    // =====================================================
+    const heroVideo = document.getElementById("heroVideo");
+    const heroFallback = document.getElementById("heroFallbackVisual");
+    const replayBtn = document.getElementById("replayHeroBtn");
+    let hasRevealed = false;
+    let hasSampledBg = false;
+
+    function triggerHeroReveal() {
+      if (hasRevealed) return;
+      hasRevealed = true;
+      document.body.classList.add("hero-revealed");
+    }
+
+    function showHeroFallback() {
+      if (heroFallback) heroFallback.classList.add("is-visible");
+      if (heroVideo) heroVideo.style.display = "none";
+    }
+
+    // Amostrador de cor em tempo real: iguala --bg ao pixel do vídeo
+    function sampleVideoBackground() {
+      if (hasSampledBg || !heroVideo || heroVideo.videoWidth === 0) return;
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 16;
+        canvas.height = 16;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(heroVideo, 0, 0, 16, 16);
+        const [r, g, b] = ctx.getImageData(2, 2, 1, 1).data;
+        if (r + g + b > 120) {
+          document.documentElement.style.setProperty("--bg", `rgb(${r}, ${g}, ${b})`);
+          hasSampledBg = true;
+        }
+      } catch (e) {
+        // Mantém #C2E9FF quando aberto em file:// ou sandbox restrito
+      }
+    }
+
+    if (heroVideo) {
+      const sourceEl = heroVideo.querySelector("source");
+      if (sourceEl) {
+        sourceEl.addEventListener("error", () => {
+          showHeroFallback();
+          setTimeout(triggerHeroReveal, 900);
+        });
+      }
+      heroVideo.addEventListener("error", () => {
+        showHeroFallback();
+        setTimeout(triggerHeroReveal, 900);
+      });
+      heroVideo.addEventListener("timeupdate", () => {
+        if (heroVideo.currentTime > 0.15) sampleVideoBackground();
+        if (heroVideo.currentTime >= REVEAL_AT) triggerHeroReveal();
+      });
+      heroVideo.addEventListener("ended", triggerHeroReveal);
+
+      // Garantia de revelação no tempo exato mesmo na prévia sem o MP4
+      setTimeout(() => {
+        if (heroVideo.readyState === 0) showHeroFallback();
+        triggerHeroReveal();
+      }, (REVEAL_AT + 0.4) * 1000);
+    } else {
+      showHeroFallback();
+      triggerHeroReveal();
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener("click", () => {
+        hasRevealed = false;
+        document.body.classList.remove("hero-revealed");
+        if (heroVideo && heroVideo.readyState > 0) {
+          heroVideo.currentTime = 0;
+          heroVideo.play().catch(() => triggerHeroReveal());
+          setTimeout(triggerHeroReveal, (REVEAL_AT + 0.6) * 1000);
+        } else {
+          setTimeout(triggerHeroReveal, 900);
+        }
+      });
+    }
+
+    // =====================================================
+    // NAVBAR SCROLL + MENU MOBILE
+    // =====================================================
+    const siteHeader = document.getElementById("siteHeader");
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+
+    window.addEventListener("scroll", () => {
+      siteHeader.classList.toggle("scrolled", window.scrollY > 40);
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("scrollProgress").style.width = `${pct}%`;
+    }, { passive: true });
+
+    mobileMenuBtn.addEventListener("click", () => {
+      siteHeader.classList.toggle("menu-open");
+    });
+
+    document.querySelectorAll("#navMenu a").forEach(link => {
+      link.addEventListener("click", () => {
+        siteHeader.classList.remove("menu-open");
+        document.querySelectorAll("#navMenu a").forEach(a => a.classList.remove("is-active"));
+        link.classList.add("is-active");
+      });
+    });
+
+    // =====================================================
+    // ACORDEÃO HORIZONTAL INTERATIVO (SEÇÃO DESTAQUES)
+    // =====================================================
+    const accPanels = document.querySelectorAll("#accordionShowcase .acc-panel");
+    accPanels.forEach(panel => {
+      panel.addEventListener("click", (e) => {
+        if (e.target.closest(".js-open-modal")) return;
+        accPanels.forEach(p => p.classList.remove("is-active"));
+        panel.classList.add("is-active");
+      });
+    });
+
+    // =====================================================
+    // FILTRO DA GALERIA COMPLETA (8 PEÇAS)
+    // =====================================================
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const artCards = document.querySelectorAll("#galleryGrid .art-card");
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const filter = btn.dataset.filter;
+
+        artCards.forEach(card => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-hidden", !match);
+          if (match && window.gsap) {
+            gsap.fromTo(card, { opacity: 0, y: 20, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" });
+          }
+        });
+      });
+    });
+
+    // =====================================================
+    // MODAL LIGHTBOX DAS PEÇAS
+    // =====================================================
+    const modal = document.getElementById("artModal");
+    const modalImgWrap = document.getElementById("modalImgWrap");
+    const modalImg = document.getElementById("modalImg");
+    const modalCat = document.getElementById("modalCat");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalWhatsapp = document.getElementById("modalWhatsapp");
+
+    modalImg.addEventListener("error", () => applyAssetFallback(modalImg));
+
+    function openArtModal(el) {
+      const existingFb = modalImgWrap.querySelector(".asset-fallback");
+      if (existingFb) existingFb.remove();
+      delete modalImg.dataset.fallbackApplied;
+      modalImg.style.display = "block";
+      modalImg.dataset.label = el.dataset.title;
+      modalImg.src = el.dataset.img;
+      modalImg.alt = el.dataset.title;
+
+      modalCat.textContent = el.dataset.cat;
+      modalTitle.textContent = el.dataset.title;
+      modalDesc.textContent = el.dataset.desc;
+      modalWhatsapp.href = buildWaLink(`Olá Taciana! Tenho interesse na peça "${el.dataset.title}". Ela está disponível ou posso encomendar?`);
+      modalWhatsapp.target = "_blank";
+      modalWhatsapp.rel = "noopener noreferrer";
+      modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeArtModal() {
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".js-open-modal").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openArtModal(btn.closest(".acc-panel"));
+      });
+    });
+
+    artCards.forEach(card => {
+      card.addEventListener("click", () => openArtModal(card));
+    });
+
+    // Cards da seção Peças Personalizadas (abrem o modal de detalhes)
+    document.querySelectorAll(".js-custom-modal").forEach(card => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("#customVideoToggle")) return;
+        openArtModal(card);
+      });
+    });
+
+    // Controle Play/Pause + fallback elegante para o vídeo de Taças em Tinta Lustre
+    const customVideo1 = document.getElementById("customVideo1");
+    const customVideoWrap = document.getElementById("customVideoWrap");
+    const customVideoToggle = document.getElementById("customVideoToggle");
+    const customVideoIcon = document.getElementById("customVideoIcon");
+
+    function applyCustomVideoFallback() {
+      if (!customVideoWrap || customVideoWrap.querySelector(".asset-fallback")) return;
+      if (customVideo1) customVideo1.style.display = "none";
+      const box = document.createElement("div");
+      box.className = "asset-fallback";
+      box.innerHTML = `
+        <span class="asset-fallback-kicker">Vídeo Personalizado &bull; Ateliê</span>
+        <strong class="asset-fallback-title">Taças em Tinta Lustre</strong>
+        <span class="asset-fallback-file">assets/personalizado1.mp4</span>
+      `;
+      customVideoWrap.insertBefore(box, customVideoWrap.firstChild);
+    }
+
+    if (customVideo1) {
+      const src = customVideo1.querySelector("source");
+      if (src) src.addEventListener("error", applyCustomVideoFallback);
+      customVideo1.addEventListener("error", applyCustomVideoFallback);
+      setTimeout(() => {
+        if (customVideo1.readyState === 0) applyCustomVideoFallback();
+      }, 1800);
+    }
+
+    if (customVideoToggle && customVideo1 && customVideoIcon) {
+      customVideoToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (customVideo1.paused) {
+          customVideo1.play().catch(() => {});
+          customVideoIcon.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+        } else {
+          customVideo1.pause();
+          customVideoIcon.innerHTML = '<polygon points="6,4 20,12 6,20"/>';
+        }
+      });
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeArtModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeArtModal(); });
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeArtModal(); });
+
+    // =====================================================
+    // EFEITO 3D TILT + MAGNETIC + CURSOR HALO
+    // =====================================================
+    if (window.matchMedia("(hover: hover)").matches) {
+      const halo = document.getElementById("cursorHalo");
+      window.addEventListener("mousemove", (e) => {
+        halo.style.opacity = "1";
+        halo.style.left = `${e.clientX}px`;
+        halo.style.top = `${e.clientY}px`;
+      }, { passive: true });
+
+      document.querySelectorAll("a, button, .acc-panel, .art-card").forEach(el => {
+        el.addEventListener("mouseenter", () => halo.classList.add("active"));
+        el.addEventListener("mouseleave", () => halo.classList.remove("active"));
+      });
+
+      document.querySelectorAll(".tilt-card").forEach(card => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-6px)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+
+      document.querySelectorAll(".magnetic").forEach(btn => {
+        btn.addEventListener("mousemove", (e) => {
+          const r = btn.getBoundingClientRect();
+          const x = (e.clientX - r.left - r.width / 2) * 0.18;
+          const y = (e.clientY - r.top - r.height / 2) * 0.18;
+          btn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        btn.addEventListener("mouseleave", () => {
+          btn.style.transform = "";
+        });
+      });
+    }
+
+    // =====================================================
+    // LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER
+    // =====================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.Lenis) {
+        const lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      }
+
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.utils.toArray(".gs-reveal").forEach(el => {
+          gsap.from(el, {
+            y: 44,
+            opacity: 0,
+            duration: 0.95,
+            ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 86%", once: true }
+          });
+        });
+
+        gsap.utils.toArray(".gs-card").forEach((card, i) => {
+          gsap.from(card, {
+            y: 38,
+            opacity: 0,
+            scale: 0.96,
+            duration: 0.8,
+            delay: (i % 4) * 0.08,
+            ease: "power3.out",
+            scrollTrigger: { trigger: card, start: "top 88%", once: true }
+          });
+        });
+
+        gsap.utils.toArray(".parallax-slow").forEach(el => {
+          gsap.to(el, {
+            y: -28,
+            ease: "none",
+            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1.1 }
+          });
+        });
+
+        gsap.utils.toArray(".parallax-fast").forEach(el => {
+          gsap.to(el, {
+            y: -52,
+            ease: "none",
+            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1.1 }
+          });
+        });
+
+        const stepsFill = document.getElementById("stepsProgressFill");
+        if (stepsFill) {
+          gsap.to(stepsFill, {
+            width: "100%",
+            ease: "none",
+            scrollTrigger: { trigger: "#stepsWrap", start: "top 75%", end: "bottom 55%", scrub: 0.8 }
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
