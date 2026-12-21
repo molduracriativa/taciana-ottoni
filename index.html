@@ -3,19 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Taciana Ottoni — Porcelanas Pintadas à Mão, Bordado 3D &amp; Telas</title>
+  <title>Taciana Ottoni — Porcelanas Pintadas à Mão, Bordado 3D & Telas</title>
   <meta name="description" content="Arte em porcelana pintada à mão, bordado 3D em renda e telas autorais por Taciana Ottoni, em Mucuri, Teófilo Otoni - MG. Somente com horário marcado — atendimento online." />
   <link rel="icon" type="image/png" href="https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto/v1797722179/favicon_qfbnes.png" />
 
   <!-- Open Graph / WhatsApp & Instagram Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Taciana Ottoni — Porcelanas Pintadas à Mão, Bordado 3D &amp; Telas" />
+  <meta property="og:title" content="Taciana Ottoni — Porcelanas Pintadas à Mão, Bordado 3D & Telas" />
   <meta property="og:description" content="Arte em porcelana e bordado à mão, feita peça por peça. Mucuri, Teófilo Otoni - MG • Atendimento online." />
   <meta property="og:image" content="https://res.cloudinary.com/dtshawz5x/image/upload/f_auto,q_auto/v1797722166/IDENTIDADE_SECUND%C3%81RIA_fax8mk.png" />
   <meta name="twitter:card" content="summary_large_image" />
-
-  <!-- Preload do Poster do Hero para LCP instantâneo -->
-  <link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high" />
 
   <!-- Tipografia Editorial & Moderna (pesos enxutos para FCP rápido) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -312,7 +309,7 @@
     }
 
     /* =========================================
-       HERO CINEMATOGRÁFICO (SEM NOME ATRÁS)
+       HERO CINEMATOGRÁFICO (VOO LIMPO + H1 COMO LCP)
     ========================================= */
     .hero {
       position: relative;
@@ -372,6 +369,8 @@
     }
 
     .hero-video {
+      position: relative;
+      z-index: 2;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -444,36 +443,6 @@
     .hero-revealed .delay-4 { transition-delay: 0.35s; }
     .hero-revealed .delay-5 { transition-delay: 0.45s; }
 
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.76);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      font-size: 0.73rem;
-      font-weight: 600;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--teal-deep);
-      margin-bottom: 18px;
-    }
-
-    .hero-kicker .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--sage-deep);
-      animation: pulseDot 2s ease-in-out infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.6); opacity: 0.45; }
-    }
-
     .hero-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(2.5rem, 4.5vw, 4.35rem);
@@ -497,22 +466,9 @@
       font-weight: 600;
       color: var(--ink);
       max-width: 470px;
-      margin-bottom: 14px;
+      margin-bottom: 24px;
       padding-left: 14px;
       border-left: 2.5px solid var(--teal);
-    }
-
-    .hero-desc {
-      font-size: 0.95rem;
-      color: var(--ink-soft);
-      max-width: 460px;
-      margin-bottom: 26px;
-      background: rgba(243, 250, 254, 0.68);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 12px 16px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
     }
 
     .hero-actions {
@@ -615,15 +571,16 @@
       color: #3C6335;
     }
 
-    .hero-glass-card h3 {
+    .hero-card-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 1.38rem;
       font-weight: 600;
       color: var(--ink);
       margin-bottom: 4px;
+      line-height: 1.2;
     }
 
-    .hero-glass-card p {
+    .hero-glass-card p:not(.hero-card-title) {
       font-size: 0.84rem;
       color: var(--ink-soft);
       line-height: 1.45;
@@ -1290,10 +1247,11 @@
       font-size: 1.1rem;
     }
 
-    .custom-feat-item h4 {
+    .custom-feat-item h3 {
       font-size: 0.98rem;
       font-weight: 700;
       margin-bottom: 2px;
+      color: var(--ink);
     }
 
     .custom-feat-item p {
@@ -2036,7 +1994,6 @@
       }
 
       /* HERO MOBILE: Palco central 100% livre para o beija-flor */
-      .hero-kicker,
       .hero-right,
       .hero-spacer {
         display: none !important;
@@ -2087,15 +2044,6 @@
       .hero-bottom-group {
         margin-top: auto;
         padding-top: 16px;
-      }
-
-      .hero-desc {
-        font-size: 0.86rem;
-        line-height: 1.48;
-        padding: 11px 14px;
-        margin-bottom: 12px;
-        max-width: 100%;
-        background: rgba(243, 250, 254, 0.78);
       }
 
       .hero-actions {
@@ -2197,7 +2145,7 @@
     </nav>
 
     <div style="display:flex;align-items:center;gap:8px;">
-      <a href="#" class="btn-header js-whatsapp" data-msg="Olá Taciana! Vi sua página e gostaria de saber mais sobre suas peças disponíveis.">
+      <a href="#" class="btn-header js-whatsapp" aria-label="Encomendar pelo WhatsApp" data-msg="Olá Taciana! Vi sua página e gostaria de saber mais sobre suas peças disponíveis.">
         <span>Encomendar</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
       </a>
@@ -2209,7 +2157,7 @@
 
   <main>
     <!-- =========================================
-         HERO CINEMATOGRÁFICO (SEM NOME ATRÁS)
+         HERO CINEMATOGRÁFICO (VOO LIMPO + H1 COMO LCP)
     ========================================= -->
     <section class="hero" id="inicio">
       <div class="hero-orb hero-orb-1"></div>
@@ -2233,19 +2181,19 @@
         </svg>
       </div>
 
-      <!-- Vídeo oficial do beija-flor com poster para LCP instantâneo -->
+      <!-- Vídeo oficial do beija-flor sem imagem parada atrás -->
       <div class="hero-video-stage">
-        <video id="heroVideo" class="hero-video" autoplay muted playsinline preload="auto" poster="assets/hero-poster.webp">
+        <video id="heroVideo" class="hero-video" autoplay muted playsinline preload="auto">
           <source src="assets/hero-beijaflor.mp4" type="video/mp4" />
+          <track kind="captions" srclang="pt" label="Português" src="data:text/vtt;charset=utf-8,WEBVTT" />
         </video>
       </div>
 
-      <!-- Interface revelada em REVEAL_AT (2.0s) -->
+      <!-- Título H1 visível desde o início (LCP); restante revela em REVEAL_AT (2.0s) -->
       <div class="hero-ui">
         <div class="hero-left">
           <div class="hero-top-group">
-          
-            <h1 class="hero-title hero-reveal-item delay-2">
+            <h1 class="hero-title">
               Arte em porcelana e <em>bordado à mão</em>, feita peça por peça.
             </h1>
             <p class="hero-quote hero-reveal-item delay-3">
@@ -2254,7 +2202,6 @@
           </div>
 
           <div class="hero-bottom-group">
-            
             <div class="hero-actions hero-reveal-item delay-4">
               <a href="#destaques" class="btn-primary js-nav-link">
                 Explorar peças em destaque
@@ -2277,7 +2224,7 @@
               <span class="card-pill">Peças Autorais</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#347C8B" stroke-width="2" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
             </div>
-            <h3>Porcelana &amp; Bordado 3D</h3>
+            <p class="hero-card-title">Porcelana & Bordado 3D</p>
             <p>Criações exclusivas com ouro matte, pintura manual e renda emoldurada.</p>
           </div>
 
@@ -2286,7 +2233,7 @@
               <span class="card-pill sage">Sob Encomenda</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3C6335" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </div>
-            <h3>Presentes Afetivos</h3>
+            <p class="hero-card-title">Presentes Afetivos</p>
             <p>Somente com horário marcado e atendimento online para peças personalizadas.</p>
           </div>
         </div>
@@ -2310,20 +2257,20 @@
     <div class="marquee-band" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-item">
-          <span>Porcelana Pintada à Mão</span><span class="marquee-star">&diams;</span>
-          <span>Bordado 3D em Renda</span><span class="marquee-star">&diams;</span>
-          <span>Série Joias da Natureza</span><span class="marquee-star">&diams;</span>
-          <span>Arte Sacra &amp; Afetiva</span><span class="marquee-star">&diams;</span>
-          <span>Mucuri, Teófilo Otoni - MG</span><span class="marquee-star">&diams;</span>
-          <span>Atendimento Online</span><span class="marquee-star">&diams;</span>
+          <span>Porcelana Pintada à Mão</span><span class="marquee-star">♦</span>
+          <span>Bordado 3D em Renda</span><span class="marquee-star">♦</span>
+          <span>Série Joias da Natureza</span><span class="marquee-star">♦</span>
+          <span>Arte Sacra & Afetiva</span><span class="marquee-star">♦</span>
+          <span>Mucuri, Teófilo Otoni - MG</span><span class="marquee-star">♦</span>
+          <span>Atendimento Online</span><span class="marquee-star">♦</span>
         </div>
         <div class="marquee-item">
-          <span>Porcelana Pintada à Mão</span><span class="marquee-star">&diams;</span>
-          <span>Bordado 3D em Renda</span><span class="marquee-star">&diams;</span>
-          <span>Série Joias da Natureza</span><span class="marquee-star">&diams;</span>
-          <span>Arte Sacra &amp; Afetiva</span><span class="marquee-star">&diams;</span>
-          <span>Mucuri, Teófilo Otoni - MG</span><span class="marquee-star">&diams;</span>
-          <span>Atendimento Online</span><span class="marquee-star">&diams;</span>
+          <span>Porcelana Pintada à Mão</span><span class="marquee-star">♦</span>
+          <span>Bordado 3D em Renda</span><span class="marquee-star">♦</span>
+          <span>Série Joias da Natureza</span><span class="marquee-star">♦</span>
+          <span>Arte Sacra & Afetiva</span><span class="marquee-star">♦</span>
+          <span>Mucuri, Teófilo Otoni - MG</span><span class="marquee-star">♦</span>
+          <span>Atendimento Online</span><span class="marquee-star">♦</span>
         </div>
       </div>
     </div>
@@ -2372,7 +2319,7 @@
                 <div class="acc-plus-wrap">
                   <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
                     <defs><path id="circlePath1" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
-                    <text><textPath href="#circlePath1" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
+                    <text><textPath href="#circlePath1" startOffset="0%">CLIQUE AQUI! • CLIQUE AQUI! • </textPath></text>
                   </svg>
                   <button type="button" class="acc-plus-btn js-open-modal" aria-label="Ver detalhes de Nossa Senhora das Graças">+</button>
                 </div>
@@ -2408,7 +2355,7 @@
                 <div class="acc-plus-wrap">
                   <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
                     <defs><path id="circlePath2" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
-                    <text><textPath href="#circlePath2" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
+                    <text><textPath href="#circlePath2" startOffset="0%">CLIQUE AQUI! • CLIQUE AQUI! • </textPath></text>
                   </svg>
                   <button type="button" class="acc-plus-btn js-open-modal" aria-label="Ver detalhes de Golfinho em Ouro Matte">+</button>
                 </div>
@@ -2433,18 +2380,18 @@
               <div>
                 <span class="acc-counter">03 / 05</span>
                 <h3 class="acc-title">Tela Tucanos</h3>
-                <p class="acc-desc">Série Joias da Natureza em óleo sobre tela (30&times;40 cm). Luminosidade, textura e realismo que trazem a exuberância da natureza para dentro de casa.</p>
+                <p class="acc-desc">Série Joias da Natureza em óleo sobre tela (30×40 cm). Luminosidade, textura e realismo que trazem a exuberância da natureza para dentro de casa.</p>
               </div>
               <div class="acc-footer">
                 <div class="acc-tags">
                   <span class="acc-tag">Óleo sobre Tela</span>
-                  <span class="acc-tag">30&times;40 cm</span>
+                  <span class="acc-tag">30×40 cm</span>
                   <span class="acc-tag">Joias da Natureza</span>
                 </div>
                 <div class="acc-plus-wrap">
                   <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
                     <defs><path id="circlePath3" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
-                    <text><textPath href="#circlePath3" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
+                    <text><textPath href="#circlePath3" startOffset="0%">CLIQUE AQUI! • CLIQUE AQUI! • </textPath></text>
                   </svg>
                   <button type="button" class="acc-plus-btn js-open-modal" aria-label="Ver detalhes de Tela Tucanos">+</button>
                 </div>
@@ -2480,7 +2427,7 @@
                 <div class="acc-plus-wrap">
                   <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
                     <defs><path id="circlePath4" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
-                    <text><textPath href="#circlePath4" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
+                    <text><textPath href="#circlePath4" startOffset="0%">CLIQUE AQUI! • CLIQUE AQUI! • </textPath></text>
                   </svg>
                   <button type="button" class="acc-plus-btn js-open-modal" aria-label="Ver detalhes de Borboleta Morpho Rhethenor">+</button>
                 </div>
@@ -2510,13 +2457,13 @@
               <div class="acc-footer">
                 <div class="acc-tags">
                   <span class="acc-tag">Porcelana Autoral</span>
-                  <span class="acc-tag">Flores &amp; Borboletas</span>
+                  <span class="acc-tag">Flores & Borboletas</span>
                   <span class="acc-tag">Peça Única</span>
                 </div>
                 <div class="acc-plus-wrap">
                   <svg class="acc-circular-svg" viewBox="0 0 100 100" aria-hidden="true">
                     <defs><path id="circlePath5" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/></defs>
-                    <text><textPath href="#circlePath5" startOffset="0%">CLIQUE AQUI! &bull; CLIQUE AQUI! &bull; </textPath></text>
+                    <text><textPath href="#circlePath5" startOffset="0%">CLIQUE AQUI! • CLIQUE AQUI! • </textPath></text>
                   </svg>
                   <button type="button" class="acc-plus-btn js-open-modal" aria-label="Ver detalhes de O Sonho de uma Ninfa">+</button>
                 </div>
@@ -2565,7 +2512,7 @@
                 <h3>Nossa Senhora das Graças</h3>
                 <p>Imagem sacra em porcelana pintada à mão com acabamento delicado.</p>
               </div>
-              <span class="art-cta-link">Ver detalhes &rarr;</span>
+              <span class="art-cta-link">Ver detalhes →</span>
             </div>
           </article>
 
@@ -2583,7 +2530,7 @@
                 <h3>Golfinho em Ouro Matte</h3>
                 <p>Acabamento acetinado em ouro matte para compor ambientes sofisticados.</p>
               </div>
-              <span class="art-cta-link">Ver detalhes &rarr;</span>
+              <span class="art-cta-link">Ver detalhes →</span>
             </div>
           </article>
 
@@ -2599,9 +2546,9 @@
             <div class="art-body">
               <div>
                 <h3>Tela Tucanos</h3>
-                <p>Série Joias da Natureza &bull; Óleo sobre tela 30&times;40 cm.</p>
+                <p>Série Joias da Natureza • Óleo sobre tela 30×40 cm.</p>
               </div>
-              <span class="art-cta-link">Ver detalhes &rarr;</span>
+              <span class="art-cta-link">Ver detalhes →</span>
             </div>
           </article>
 
@@ -2619,7 +2566,7 @@
                 <h3>Xícara Sonhos da Alice</h3>
                 <p>Porcelana pintada à mão com encanto lúdico para mesa posta afetiva.</p>
               </div>
-              <span class="art-cta-link">Ver detalhes &rarr;</span>
+              <span class="art-cta-link">Ver detalhes →</span>
             </div>
           </article>
 
@@ -2637,7 +2584,7 @@
                 <h3>Borboleta Morpho Rhethenor</h3>
                 <p>Pintura de agulha 3D bordada à mão em renda e emoldurada.</p>
               </div>
-              <span class="art-cta-link">Ver detalhes &rarr;</span>
+              <span class="art-cta-link">Ver detalhes →</span>
             </div>
           </article>
 
@@ -2655,7 +2602,7 @@
                 <h3>Prato Amor-Perfeito</h3>
                 <p>Composição floral combinando decalques artesanais e pintura à mão.</p>
               </div>
-              <span class="art-cta-link">Ver detalhes &rarr;</span>
+              <span class="art-cta-link">Ver detalhes →</span>
             </div>
           </article>
 
@@ -2673,7 +2620,7 @@
                 <h3>O Sonho de uma Ninfa</h3>
                 <p>Cabeça de porcelana autoral adornada com flores e borboletas.</p>
               </div>
-              <span class="art-cta-link">Ver detalhes &rarr;</span>
+              <span class="art-cta-link">Ver detalhes →</span>
             </div>
           </article>
 
@@ -2691,7 +2638,7 @@
                 <h3>Anjinha da Lara</h3>
                 <p>Anjinha em porcelana personalizada sob encomenda para criança.</p>
               </div>
-              <span class="art-cta-link">Ver detalhes &rarr;</span>
+              <span class="art-cta-link">Ver detalhes →</span>
             </div>
           </article>
         </div>
@@ -2713,23 +2660,23 @@
 
             <div class="custom-features">
               <div class="custom-feat-item">
-                <div class="feat-icon" aria-hidden="true">&#10022;</div>
+                <div class="feat-icon" aria-hidden="true">✦</div>
                 <div>
-                  <h4>Taças em Tinta Lustre com Ouro</h4>
+                  <h3>Taças em Tinta Lustre com Ouro</h3>
                   <p>Pintadas à mão com tinta lustre (ouro na fórmula), iniciais personalizadas e libélulas em ouro para vidro.</p>
                 </div>
               </div>
               <div class="custom-feat-item">
-                <div class="feat-icon" aria-hidden="true">&#9825;</div>
+                <div class="feat-icon" aria-hidden="true">♡</div>
                 <div>
-                  <h4>Quadros em Aquarela Infantil</h4>
+                  <h3>Quadros em Aquarela Infantil</h3>
                   <p>Ilustrações afetivas em aquarela com o nome da criança e detalhes em strass Swarovski para decorar quartos de bebê.</p>
                 </div>
               </div>
               <div class="custom-feat-item">
-                <div class="feat-icon" aria-hidden="true">&#10047;</div>
+                <div class="feat-icon" aria-hidden="true">✿</div>
                 <div>
-                  <h4>Presentes Sob Encomenda</h4>
+                  <h3>Presentes Sob Encomenda</h3>
                   <p>Canecas de 15 anos, anjinhas com nome e alinhamento direto com a Taciana pelo WhatsApp.</p>
                 </div>
               </div>
@@ -2756,6 +2703,7 @@
                 </span>
                 <video class="custom-video" muted loop playsinline preload="none" poster="assets/personalizado1.webp">
                   <source src="assets/personalizado1.mp4" type="video/mp4" />
+                  <track kind="captions" srclang="pt" label="Português" src="data:text/vtt;charset=utf-8,WEBVTT" />
                 </video>
                 <button type="button" class="video-toggle-btn" aria-label="Reproduzir vídeo">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -2766,10 +2714,10 @@
               <div class="custom-photo-footer">
                 <div class="custom-photo-cap">
                   <strong>Taças em Tinta Lustre</strong>
-                  <span>Ouro &amp; Libélulas</span>
+                  <span>Ouro & Libélulas</span>
                 </div>
                 <button type="button" class="custom-detail-btn js-open-custom-modal">
-                  Ver detalhes em tela maior &rarr;
+                  Ver detalhes em tela maior →
                 </button>
               </div>
             </article>
@@ -2788,6 +2736,7 @@
                 </span>
                 <video class="custom-video" muted loop playsinline preload="none" poster="assets/personalizado2.webp">
                   <source src="assets/personalizado2.mp4" type="video/mp4" />
+                  <track kind="captions" srclang="pt" label="Português" src="data:text/vtt;charset=utf-8,WEBVTT" />
                 </video>
                 <button type="button" class="video-toggle-btn" aria-label="Reproduzir vídeo">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -2798,10 +2747,10 @@
               <div class="custom-photo-footer">
                 <div class="custom-photo-cap">
                   <strong>Menina Flor Aquarelada</strong>
-                  <span>Aquarela &amp; Swarovski</span>
+                  <span>Aquarela & Swarovski</span>
                 </div>
                 <button type="button" class="custom-detail-btn js-open-custom-modal">
-                  Ver detalhes em tela maior &rarr;
+                  Ver detalhes em tela maior →
                 </button>
               </div>
             </article>
@@ -2839,7 +2788,7 @@
 
             <div class="attendance-pill">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              Somente com horário marcado &bull; Atendimento online
+              Somente com horário marcado • Atendimento online
             </div>
 
             <div class="about-metrics">
@@ -2895,7 +2844,7 @@
 
           <div class="step-card gs-card">
             <div class="step-num">03</div>
-            <h3>Produção &amp; envio cuidadoso</h3>
+            <h3>Produção & envio cuidadoso</h3>
             <p>Sua peça é pintada ou bordada à mão com todo carinho e embalada com proteção reforçada para chegar impecável até você.</p>
           </div>
         </div>
@@ -2922,10 +2871,10 @@
         <div class="love-card" role="button" tabindex="0"
              data-quote="“Encantada por mais esse seu trabalho. Reflete você: meigo, lindo e acabamento impecável.”"
              data-meta="Comentário sobre Taças em Tinta Lustre • @tacianaottoni">
-          <div class="love-stars" aria-hidden="true">&starf;&starf;&starf;&starf;&starf;</div>
+          <div class="love-stars" aria-hidden="true">★★★★★</div>
           <p>“Encantada por mais esse seu trabalho. Reflete você: meigo, lindo e acabamento impecável.”</p>
           <div class="love-card-bottom">
-            <div class="love-meta">Taças em Tinta Lustre &bull; @tacianaottoni</div>
+            <div class="love-meta">Taças em Tinta Lustre • @tacianaottoni</div>
             <span class="love-read-hint">Ler +</span>
           </div>
         </div>
@@ -2933,7 +2882,7 @@
         <div class="love-card" role="button" tabindex="0"
              data-quote="“Que doçura! Só espero ver muitos outros, apaixonado com minha artista!”"
              data-meta="Comentário sobre Menina Flor Aquarelada • @tacianaottoni">
-          <div class="love-stars" aria-hidden="true">&starf;&starf;&starf;&starf;&starf;</div>
+          <div class="love-stars" aria-hidden="true">★★★★★</div>
           <p>“Que doçura! Só espero ver muitos outros, apaixonado com minha artista!”</p>
           <div class="love-card-bottom">
             <div class="love-meta">Menina Flor Aquarelada</div>
@@ -2944,10 +2893,10 @@
         <div class="love-card" role="button" tabindex="0"
              data-quote="“Cada detalhe dessa Nossa Senhora transmite uma paz indescritível. Dá para sentir o carinho em cada pincelada.”"
              data-meta="Comentário sobre Arte Sacra • @tacianaottoni">
-          <div class="love-stars" aria-hidden="true">&starf;&starf;&starf;&starf;&starf;</div>
+          <div class="love-stars" aria-hidden="true">★★★★★</div>
           <p>“Cada detalhe dessa Nossa Senhora transmite uma paz indescritível. Dá para sentir o carinho em cada pincelada.”</p>
           <div class="love-card-bottom">
-            <div class="love-meta">Arte Sacra &bull; @tacianaottoni</div>
+            <div class="love-meta">Arte Sacra • @tacianaottoni</div>
             <span class="love-read-hint">Ler +</span>
           </div>
         </div>
@@ -2955,7 +2904,7 @@
         <div class="love-card" role="button" tabindex="0"
              data-quote="“A borboleta bordada na renda parece real! Que mãos abençoadas e que delicadeza impressionante.”"
              data-meta="Comentário sobre Bordado 3D em Renda • @tacianaottoni">
-          <div class="love-stars" aria-hidden="true">&starf;&starf;&starf;&starf;&starf;</div>
+          <div class="love-stars" aria-hidden="true">★★★★★</div>
           <p>“A borboleta bordada na renda parece real! Que mãos abençoadas e que delicadeza impressionante.”</p>
           <div class="love-card-bottom">
             <div class="love-meta">Bordado 3D em Renda</div>
@@ -2967,10 +2916,10 @@
         <div class="love-card" role="button" tabindex="0"
              data-quote="“Encantada por mais esse seu trabalho. Reflete você: meigo, lindo e acabamento impecável.”"
              data-meta="Comentário sobre Taças em Tinta Lustre • @tacianaottoni">
-          <div class="love-stars" aria-hidden="true">&starf;&starf;&starf;&starf;&starf;</div>
+          <div class="love-stars" aria-hidden="true">★★★★★</div>
           <p>“Encantada por mais esse seu trabalho. Reflete você: meigo, lindo e acabamento impecável.”</p>
           <div class="love-card-bottom">
-            <div class="love-meta">Taças em Tinta Lustre &bull; @tacianaottoni</div>
+            <div class="love-meta">Taças em Tinta Lustre • @tacianaottoni</div>
             <span class="love-read-hint">Ler +</span>
           </div>
         </div>
@@ -2978,7 +2927,7 @@
         <div class="love-card" role="button" tabindex="0"
              data-quote="“Que doçura! Só espero ver muitos outros, apaixonado com minha artista!”"
              data-meta="Comentário sobre Menina Flor Aquarelada • @tacianaottoni">
-          <div class="love-stars" aria-hidden="true">&starf;&starf;&starf;&starf;&starf;</div>
+          <div class="love-stars" aria-hidden="true">★★★★★</div>
           <p>“Que doçura! Só espero ver muitos outros, apaixonado com minha artista!”</p>
           <div class="love-card-bottom">
             <div class="love-meta">Menina Flor Aquarelada</div>
@@ -2989,10 +2938,10 @@
         <div class="love-card" role="button" tabindex="0"
              data-quote="“Cada detalhe dessa Nossa Senhora transmite uma paz indescritível. Dá para sentir o carinho em cada pincelada.”"
              data-meta="Comentário sobre Arte Sacra • @tacianaottoni">
-          <div class="love-stars" aria-hidden="true">&starf;&starf;&starf;&starf;&starf;</div>
+          <div class="love-stars" aria-hidden="true">★★★★★</div>
           <p>“Cada detalhe dessa Nossa Senhora transmite uma paz indescritível. Dá para sentir o carinho em cada pincelada.”</p>
           <div class="love-card-bottom">
-            <div class="love-meta">Arte Sacra &bull; @tacianaottoni</div>
+            <div class="love-meta">Arte Sacra • @tacianaottoni</div>
             <span class="love-read-hint">Ler +</span>
           </div>
         </div>
@@ -3000,7 +2949,7 @@
         <div class="love-card" role="button" tabindex="0"
              data-quote="“A borboleta bordada na renda parece real! Que mãos abençoadas e que delicadeza impressionante.”"
              data-meta="Comentário sobre Bordado 3D em Renda • @tacianaottoni">
-          <div class="love-stars" aria-hidden="true">&starf;&starf;&starf;&starf;&starf;</div>
+          <div class="love-stars" aria-hidden="true">★★★★★</div>
           <p>“A borboleta bordada na renda parece real! Que mãos abençoadas e que delicadeza impressionante.”</p>
           <div class="love-card-bottom">
             <div class="love-meta">Bordado 3D em Renda</div>
@@ -3031,7 +2980,7 @@
             </a>
           </div>
           <div class="cta-note">
-            Mucuri, Teófilo Otoni - MG, Brasil &bull; Somente com horário marcado — atendimento online
+            Mucuri, Teófilo Otoni - MG, Brasil • Somente com horário marcado — atendimento online
           </div>
         </div>
       </div>
@@ -3041,7 +2990,7 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        &copy; <span id="yearNow">2026</span> Taciana Ottoni &bull; Mucuri, Teófilo Otoni - MG, Brasil &bull; Somente com horário marcado — atendimento online
+        © <span id="yearNow">2026</span> Taciana Ottoni • Mucuri, Teófilo Otoni - MG, Brasil • Somente com horário marcado — atendimento online
       </div>
       <div class="footer-links">
         <a href="#destaques" class="js-nav-link">Destaques</a>
@@ -3057,10 +3006,12 @@
   ========================================= -->
   <div class="modal-overlay" id="artModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Fechar">&times;</button>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Fechar">×</button>
       <div class="modal-img-wrap" id="modalImgWrap">
         <img id="modalImg" src="" alt="" decoding="async" />
-        <video id="modalVideo" controls playsinline loop style="display:none;"></video>
+        <video id="modalVideo" controls playsinline loop style="display:none;">
+          <track kind="captions" srclang="pt" label="Português" src="data:text/vtt;charset=utf-8,WEBVTT" />
+        </video>
       </div>
       <div class="modal-info">
         <div>
@@ -3073,7 +3024,7 @@
             Consultar disponibilidade no WhatsApp
           </a>
           <span style="font-size:0.78rem;color:var(--muted);text-align:center;">
-            Atendimento online &bull; Peça artesanal sujeita à disponibilidade ou produção sob encomenda.
+            Atendimento online • Peça artesanal sujeita à disponibilidade ou produção sob encomenda.
           </span>
         </div>
       </div>
@@ -3085,8 +3036,8 @@
   ========================================= -->
   <div class="love-modal-overlay" id="loveModal" role="dialog" aria-modal="true" aria-label="Mensagem ampliada">
     <div class="love-modal-card">
-      <button type="button" class="love-modal-close" id="loveModalClose" aria-label="Fechar mensagem">&times;</button>
-      <div class="love-modal-stars" aria-hidden="true">&starf;&starf;&starf;&starf;&starf;</div>
+      <button type="button" class="love-modal-close" id="loveModalClose" aria-label="Fechar mensagem">×</button>
+      <div class="love-modal-stars" aria-hidden="true">★★★★★</div>
       <p class="love-modal-quote" id="loveModalQuote"></p>
       <div class="love-modal-meta" id="loveModalMeta"></div>
     </div>
@@ -3175,7 +3126,7 @@
         const box = document.createElement("div");
         box.className = "asset-fallback";
         box.innerHTML = `
-          <span class="asset-fallback-kicker">Taciana Ottoni &bull; Ateliê</span>
+          <span class="asset-fallback-kicker">Taciana Ottoni • Ateliê</span>
           <strong class="asset-fallback-title">${label}</strong>
           <span class="asset-fallback-file">${fileName}</span>
         `;
@@ -3403,7 +3354,7 @@
             const fb = document.createElement("div");
             fb.className = "asset-fallback";
             fb.innerHTML = `
-              <span class="asset-fallback-kicker">Vídeo Personalizado &bull; Ateliê</span>
+              <span class="asset-fallback-kicker">Vídeo Personalizado • Ateliê</span>
               <strong class="asset-fallback-title">${title}</strong>
               <span class="asset-fallback-file">${file}</span>
             `;
